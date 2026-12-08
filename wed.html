@@ -1,0 +1,1281 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ท่าเบ็ด</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: ทะเลใส. Deep-to-shallow blue hero with contour lines and a wave edge, pale sea-mist sections, coral accent. */
+:root {
+  --bg: #FFFFFF;
+  --surface: #F5FAFC;
+  --ink: #0F2B3D;
+  --muted: #4E6B7B;
+  --line: #D6E8F0;
+  --accent: #CF4A2A;
+  --accent-ink: #FFFFFF;
+  --water: #137BA8;
+  --water-soft: #E3F3F9;
+  --deep: #FFFFFF;
+  --deep2: #DDF1F8;
+  --hero-ink: #0B4466;
+  --hero-muted: #4E6B7B;
+  --contour: #A5D3E4;
+  --tab-ink: #FFFFFF;
+  --alert: #B3261E;
+  --alert-soft: #FBE9E7;
+  --f-display: "Mitr", "Noto Sans Thai", sans-serif;
+  --f-body: "Noto Sans Thai", system-ui, sans-serif;
+  --f-data: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #08171F; --surface: #0E2531; --ink: #E2F1F7; --muted: #8FB1C0; --line: #1D3E4E;
+    --accent: #FF8A6B; --accent-ink: #1E0B04; --water: #5DC3E6; --water-soft: #12394B;
+    --deep: #07283A; --deep2: #0B4059; --hero-ink: #EAF7FC; --hero-muted: #8FB1C0; --contour: #1D5C7A; --tab-ink: #06202C; --alert: #FF8A80; --alert-soft: #3A1F1F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #08171F; --surface: #0E2531; --ink: #E2F1F7; --muted: #8FB1C0; --line: #1D3E4E;
+  --accent: #FF8A6B; --accent-ink: #1E0B04; --water: #5DC3E6; --water-soft: #12394B;
+  --deep: #07283A; --deep2: #0B4059; --hero-ink: #EAF7FC; --hero-muted: #8FB1C0; --contour: #1D5C7A; --tab-ink: #06202C; --alert: #FF8A80; --alert-soft: #3A1F1F;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.7 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--deep); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 500; line-height: 1.3; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--water); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 68rem; margin-inline: auto; }
+.label { font: 500 .75rem/1 var(--f-data); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* header + nav */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); background: var(--deep); border-bottom: 1px solid var(--contour); }
+.bar .wrap { display: flex; align-items: center; gap: 1rem; }
+.brand { font: 500 1.25rem/1 var(--f-display); color: var(--hero-ink); padding: .85rem 0; white-space: nowrap; text-decoration: none; }
+.nav { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { color: var(--hero-muted); text-decoration: none; font-size: .9rem; padding: .85rem .7rem; white-space: nowrap; }
+.nav a:hover { color: var(--hero-ink); }
+.nav a[aria-current="page"] { color: var(--hero-ink); box-shadow: inset 0 -3px 0 var(--accent); }
+.fig { margin: -1.25rem -1.25rem .4rem; border-radius: 8px 8px 0 0; background: var(--water-soft); border-bottom: 1px solid var(--line); position: relative; }
+.fig svg { display: block; width: 100%; height: auto; max-height: 11rem; }
+.fig figcaption { position: absolute; right: .6rem; bottom: .4rem; font: 400 .68rem var(--f-data); color: var(--muted); letter-spacing: .04em; }
+.hero.view + .view { padding-top: 3rem; }
+.mapbox { display: grid; gap: 1rem; }
+.mapctl { display: grid; gap: .8rem 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.mapwrap { display: grid; gap: 1rem 1.5rem; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); align-items: start; }
+#thMap { width: 100%; height: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+#thMap .land { fill: var(--water-soft); stroke: var(--contour); stroke-width: 1.2; stroke-linejoin: round; }
+#thMap .pin { cursor: pointer; stroke: var(--bg); stroke-width: 2; }
+#thMap .pin.pond { fill: var(--accent); }
+#thMap .pin.res { fill: var(--water); }
+#thMap .pin.sea { fill: var(--hero-ink); }
+#thMap .pin.on { stroke: var(--ink); stroke-width: 2.5; }
+#thMap .me { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+#thMap .melabel { font: 500 11px var(--f-body); fill: var(--ink); }
+#thMap .pin:focus-visible { outline: none; stroke: var(--ink); stroke-width: 3; }
+.mapside { display: grid; gap: .8rem; align-content: start; min-width: 0; }
+.mapkey { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .85rem; color: var(--muted); }
+.mapkey i.k { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .4rem; vertical-align: -.1rem; }
+.mapkey i.pond { background: var(--accent); } .mapkey i.res { background: var(--water); } .mapkey i.sea { background: var(--hero-ink); }
+.mapinfo { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; background: var(--bg); display: grid; gap: .5rem; font-size: .95rem; min-width: 0; }
+.mapinfo h3 { font-size: 1.1rem; }
+.spotcard.sel { outline: 3px solid var(--water); outline-offset: 2px; }
+@media (max-width: 760px) { .mapwrap { grid-template-columns: minmax(0, 1fr); } #thMap { max-width: 20rem; } }
+
+/* hero */
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 30px; background: var(--bg); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 30' preserveAspectRatio='none'%3E%3Cpath d='M0 30V16Q150 0 300 16T600 16T900 16T1200 16V30Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 30' preserveAspectRatio='none'%3E%3Cpath d='M0 30V16Q150 0 300 16T600 16T900 16T1200 16V30Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--deep) 0%, var(--deep2) 100%); color: var(--hero-ink); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))) calc(-1 * max(16px, env(safe-area-inset-right, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); padding-block: 3.5rem 4.2rem; }
+.hero svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .wrap { position: relative; display: grid; gap: 1.5rem; }
+.hero h1 { font-size: clamp(2.4rem, 8vw, 4.6rem); font-weight: 600; letter-spacing: -.01em; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.lead { max-width: 38rem; color: var(--hero-muted); font-size: 1.1rem; }
+.hero .label { color: var(--hero-muted); }
+.cta { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn { display: inline-block; font: 500 .95rem/1 var(--f-body); padding: .85rem 1.2rem; border-radius: 6px; text-decoration: none; border: 1px solid transparent; cursor: pointer; }
+.btn.solid { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { border-color: var(--contour); color: var(--hero-ink); background: transparent; }
+.btn.line { border-color: var(--line); color: var(--ink); background: transparent; }
+
+/* sections */
+section.sec { padding-block: 3.5rem 0; }
+.sec-head { display: grid; gap: .5rem; margin-bottom: 1.75rem; max-width: 44rem; }
+.sec-head h2 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); }
+.sec-head p { color: var(--muted); }
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; min-width: 0; }
+.panel h3 { font-size: 1.15rem; margin-bottom: .5rem; }
+.panel p, .panel li { color: var(--muted); font-size: .95rem; }
+.panel ul { margin: .5rem 0 0; padding-left: 1.1rem; display: grid; gap: .25rem; }
+.tag { display: inline-block; font: 500 .72rem/1 var(--f-data); padding: .3rem .5rem; border-radius: 4px; background: var(--water-soft); color: var(--water); letter-spacing: .04em; }
+.tag.warn { background: transparent; border: 1px dashed var(--accent); color: var(--accent); }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .93rem; }
+th, td { text-align: left; padding: .7rem .9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 500 .72rem/1.2 var(--f-data); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: var(--water-soft); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 500; white-space: nowrap; }
+
+/* knots */
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+details + details { margin-top: .6rem; }
+summary { cursor: pointer; padding: 1rem 1.25rem; font: 500 1.05rem var(--f-display); list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font: 500 1.4rem var(--f-data); color: var(--accent); }
+details[open] summary::after { content: "\2212"; }
+details .body { padding: 0 1.25rem 1.25rem; display: grid; gap: .75rem; }
+ol.steps { margin: 0; padding-left: 1.4rem; display: grid; gap: .5rem; color: var(--muted); }
+ol.steps li::marker { font-family: var(--f-data); color: var(--accent); }
+.vid { border: 1px dashed var(--line); border-radius: 6px; padding: .75rem 1rem; font-size: .88rem; color: var(--muted); }
+
+/* tabs */
+.tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.tab { font: 500 .9rem var(--f-body); padding: .6rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--water); color: var(--tab-ink); border-color: var(--water); }
+.sec-head .label { color: var(--water); }
+:root[data-theme="dark"] .tab[aria-selected="true"] { border-color: var(--water); }
+.tp { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; font-size: .93rem; }
+.kv dt { font: 500 .72rem/1.9 var(--f-data); letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+.kv dd { margin: 0; }
+
+/* fish */
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.alert { border: 1px solid var(--alert); background: var(--alert-soft); border-radius: 8px; padding: 1rem 1.25rem; display: grid; gap: .5rem; }
+.alert h3 { color: var(--alert); }
+.alert ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .25rem; font-size: .95rem; }
+.alert .hot { font: 500 1.6rem/1.1 var(--f-data); }
+.out { display: grid; gap: .9rem; }
+.out .kv { font-size: .95rem; }
+.warnline { font-size: .9rem; border-left: 3px solid var(--alert); padding: .1rem 0 .1rem .8rem; }
+.fish { display: grid; gap: .6rem; align-content: start; }
+.book-head { display: grid; gap: .6rem; margin-bottom: 1rem; }
+.prog { height: .6rem; border-radius: 3px; background: var(--water-soft); overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.fig .ghost { opacity: .32; filter: grayscale(1); }
+.fig img.photo { display: block; width: 100%; height: 11rem; object-fit: cover; border-radius: 8px 8px 0 0; }
+.fig .stamp { position: absolute; left: .6rem; top: .6rem; font: 500 .72rem/1 var(--f-data); padding: .35rem .5rem; border-radius: 4px; background: var(--accent); color: var(--accent-ink); letter-spacing: .04em; }
+.fig .empty { position: absolute; inset: auto 0 .5rem 0; text-align: center; font: 500 .8rem var(--f-body); color: var(--muted); }
+.acts { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.acts .btn { padding: .55rem .9rem; font-size: .88rem; }
+.acts input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.acts label.btn:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.place { font: 400 .9rem var(--f-body); padding: .5rem .6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); width: 100%; }
+.fish h3 span { font: 400 .8rem var(--f-data); color: var(--muted); display: block; letter-spacing: .02em; }
+.fish[hidden] { display: none; }
+
+/* solunar */
+.tool { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); align-items: start; }
+.field { display: grid; gap: .35rem; }
+.field input, .field select, .field textarea { font: 400 1rem var(--f-body); padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); width: 100%; }
+.field textarea { min-height: 6rem; resize: vertical; }
+.read { display: grid; gap: 1rem; }
+.big { font: 500 2.2rem/1.1 var(--f-display); }
+.meter { display: flex; gap: 4px; }
+.meter i { width: 2rem; height: .6rem; border-radius: 2px; background: var(--line); }
+.meter i.on { background: var(--accent); }
+.timeline { position: relative; height: 3.6rem; border-radius: 6px; background: var(--water-soft); overflow: hidden; }
+.timeline .win { position: absolute; top: 0; bottom: 0; }
+.timeline .win.major { background: var(--accent); opacity: .85; }
+.timeline .win.minor { background: var(--water); opacity: .7; }
+.ticks { display: flex; justify-content: space-between; font: 400 .72rem var(--f-data); color: var(--muted); margin-top: .3rem; }
+.times { display: grid; gap: .3rem; font: 400 .92rem var(--f-data); }
+.times b { font-weight: 500; }
+
+/* utility links */
+.link-card { display: grid; gap: .4rem; text-decoration: none; color: var(--ink); }
+.link-card:hover { border-color: var(--water); }
+.link-card .go { color: var(--water); font-size: .88rem; font-weight: 500; }
+
+/* forum */
+.thread { display: grid; gap: .35rem; padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.thread + .thread { margin-top: .6rem; }
+.cfilter { display: flex; flex-wrap: wrap; gap: .5rem; }
+.cfilter button { font: 500 .88rem var(--f-body); padding: .45rem .9rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+.cfilter button[aria-pressed="true"] { background: var(--water); border-color: var(--water); color: #fff; }
+.thread .body { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); font-size: .95rem; }
+.replies { display: grid; gap: .5rem; border-top: 1px solid var(--line); margin-top: .5rem; padding-top: .6rem; }
+.reply { display: grid; gap: .15rem; padding: .5rem .75rem; background: var(--bg); border-radius: 6px; font-size: .92rem; }
+.reply .body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.reply .meta, .thread .who { font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: center; }
+.rform { display: flex; gap: .5rem; }
+.rform input { flex: 1; min-width: 0; font: 400 .95rem var(--f-body); padding: .55rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.who img { width: 1.25rem; height: 1.25rem; border-radius: 50%; }
+.linkbtn { background: none; border: 0; color: var(--muted); font: inherit; font-size: .8rem; text-decoration: underline; cursor: pointer; padding: 0; }
+.thread h3 { font-size: 1.05rem; }
+.thread .meta { font-size: .82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .4rem .9rem; align-items: center; }
+.note { font-size: .88rem; color: var(--muted); border-left: 3px solid var(--accent); padding: .1rem 0 .1rem .8rem; max-width: 44rem; }
+.two { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+
+footer { margin-top: 4rem; padding-block: 2rem 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; display: grid; gap: .4rem; }
+
+@media (max-width: 760px) {
+  .tp, .tool, .two { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 2.5rem 2.25rem; }
+  td:first-child { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#home">ท่าเบ็ด</a>
+    <nav class="nav" aria-label="เมนูหลัก">
+      <a href="#beginner">มือใหม่</a>
+      <a href="#technique">เทคนิค</a>
+      <a href="#fish">สมุดปลา</a>
+      <a href="#selector">เลือกสายและเหยื่อ</a>
+      <a href="#safety">ความปลอดภัย</a>
+      <a href="#community">ชุมชน</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero view" id="home">
+    <svg id="contours" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 520"></svg>
+    <div class="wrap">
+      <span class="label">ความรู้ เครื่องมือ และชุมชนนักตกปลา</span>
+      <h1>ออกทริปให้<em>ถูกจังหวะ</em><br>ตั้งแต่คันแรก</h1>
+      <p class="lead">เรียนรู้อุปกรณ์ เงื่อน และเหยื่อทีละขั้น ดูเทคนิคตามประเภทน้ำและชนิดปลา เลือกจุดตกปลา เลือกซื้ออุปกรณ์ใหม่ แล้วมาคุยกับคนที่ตกมาก่อน</p>
+      <div class="cta">
+        <a class="btn solid" href="#beginner">เริ่มจากพื้นฐาน</a>
+        <a class="btn ghost" href="#fish">เปิดสมุดสะสมปลา</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="sec wrap view" id="home-menu" data-home>
+    <div class="sec-head">
+      <span class="label">เลือกหัวข้อ</span>
+      <h2>วันนี้อยากรู้เรื่องอะไร</h2>
+    </div>
+    <div class="grid">
+      <a class="panel link-card" href="#beginner"><span class="tag">มือใหม่</span><h3>ความรู้พื้นฐาน</h3><p>อุปกรณ์ เงื่อน และเหยื่อที่ต้องรู้ก่อนออกทริปแรก</p><span class="go">เปิดหน้ามือใหม่</span></a>
+      <a class="panel link-card" href="#technique"><span class="tag">เทคนิค</span><h3>วิธีตกปลาขั้นสูง</h3><p>หน้าดิน ตีเหยื่อปลอม ทะเล ชายฝั่ง และ Fly Fishing</p><span class="go">เปิดหน้าเทคนิค</span></a>
+      <a class="panel link-card" href="#fish"><span class="tag">สมุดปลา</span><h3>สะสมปลาและแหล่งน้ำ</h3><p>โหลดรูปปลาที่ตกได้ลงสมุด พร้อมข้อมูลปลาและจุดตกปลา</p><span class="go">เปิดสมุดสะสมปลา</span></a>
+      <a class="panel link-card" href="#selector"><span class="tag">เครื่องมือเลือกอุปกรณ์</span><h3>เลือกสาย ตะขอ เหยื่อ</h3><p>เลือกชนิดปลากับแหล่งน้ำ ระบบแนะนำขนาดสาย ตะขอ และเหยื่อที่เหมาะ</p><span class="go">เปิดเครื่องมือเลือกอุปกรณ์</span></a>
+      <a class="panel link-card" href="#community"><span class="tag">ชุมชน</span><h3>กระดานสนทนา</h3><p>อวดผลงาน ถามตอบ และแลกเปลี่ยนประสบการณ์</p><span class="go">เปิดหน้าชุมชน</span></a>
+    </div>
+  </section>
+
+  <!-- มือใหม่ -->
+  <section class="sec wrap view" id="beginner">
+    <div class="sec-head">
+      <span class="label">Beginner Hub</span>
+      <h2>ความรู้พื้นฐานสำหรับมือใหม่</h2>
+      <p>ถ้ายังไม่เคยจับคันเบ็ด เริ่มจากสามเรื่องนี้ แล้วไปตกได้จริงในทริปแรก</p>
+    </div>
+
+    <h3 style="margin-bottom:.75rem">คำแนะนำสำหรับมือใหม่</h3>
+    <div class="grid" style="margin-bottom:2.25rem">
+      <div class="panel"><span class="tag">ก่อนไป</span><h3 style="margin-top:.6rem">เริ่มที่บ่อตกปลา</h3><p>บ่อเชิงพาณิชย์มีปลาให้ตกแน่นอนและมีคนคอยแนะนำ เหมาะกับทริปแรกมากกว่าแหล่งน้ำธรรมชาติ โทรถามกติกาเรื่องเหยื่อและการปล่อยปลาก่อนไป</p></div>
+      <div class="panel"><span class="tag">ซื้ออุปกรณ์</span><h3 style="margin-top:.6rem">ซื้อชุดเดียวให้ครบก่อน</h3><p>เริ่มจากคันสปินนิ่งยาวประมาณ 6.5 ถึง 7 ฟุต รอกสปินนิ่งที่เข้ากัน และสายเอ็น ยังไม่ต้องซื้อหลายชุด รู้ว่าชอบตกแบบไหนแล้วค่อยเพิ่ม</p></div>
+      <div class="panel"><span class="tag">ฝึกมือ</span><h3 style="margin-top:.6rem">หัดผูกเงื่อนที่บ้านก่อน</h3><p>เงื่อนหลุดคือสาเหตุที่ปลาหลุดบ่อยที่สุด ฝึกผูกตะขอและเงื่อนห่วงให้คล่อง ดึงทดสอบทุกครั้งก่อนตีเหยื่อ</p></div>
+      <div class="panel"><span class="tag">ตั้งรอก</span><h3 style="margin-top:.6rem">ตั้งแรงเบรกให้พอดี</h3><p>ตั้งให้ปลาดึงสายออกได้เมื่อแรงเกิน ถ้าแน่นไปสายขาด ถ้าหลวมไปปลาลากสายเกลี้ยงสปูล ลองดึงสายด้วยมือแล้วปรับก่อนเริ่มตก</p></div>
+      <div class="panel"><span class="tag">ตอนตก</span><h3 style="margin-top:.6rem">ใจเย็น อย่ารีบสวน</h3><p>เมื่อรู้สึกปลากินเหยื่อ ให้ยกคันสวนด้วยข้อมือ ไม่ต้องกระชากแรง แล้วกรอสายให้ตึงต่อเนื่อง ปลาวิ่งก็ปล่อยสายตามแรงเบรก</p></div>
+      <div class="panel"><span class="tag">ปล่อยปลา</span><h3 style="margin-top:.6rem">จับปลาด้วยมือเปียก</h3><p>ใช้คีมปลดตะขอ จับปลาเท่าที่จำเป็น ถ่ายรูปเร็ว แล้วปล่อยให้หัวลงน้ำก่อน ตัวเบ็ดไม่มีเงี่ยงช่วยให้ปลาบาดเจ็บน้อยลง</p></div>
+      <div class="panel"><span class="tag">ความปลอดภัย</span><h3 style="margin-top:.6rem">ป้องกันแดดและน้ำ</h3><p>สวมหมวก แว่นกันแสง และทาครีมกันแดด ตกบนเรือหรือโขดหินต้องใส่เสื้อชูชีพ ดูพยากรณ์อากาศและไม่ไปตกคนเดียวในที่เปลี่ยว</p></div>
+      <div class="panel"><span class="tag">นิสัยที่ดี</span><h3 style="margin-top:.6rem">จดบันทึกทริป</h3><p>จดวันที่ สถานที่ เหยื่อ และผลที่ได้ สองสามทริปก็เริ่มเห็นรูปแบบ ว่าปลากินช่วงไหนและเหยื่อไหนได้ผล</p></div>
+    </div>
+
+    <h3 style="margin-bottom:.75rem">อุปกรณ์ขั้นพื้นฐาน</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>อุปกรณ์</th><th>ชนิด</th><th>เหมาะกับ</th><th>จุดสังเกต</th></tr></thead>
+        <tbody>
+          <tr><td>คันเบ็ด</td><td>คันสปินนิ่ง / คันเบทคาสติ้ง</td><td>สปินนิ่งใช้ง่ายกว่า เหมาะกับมือใหม่และเหยื่อน้ำหนักเบา</td><td>ดูค่า Action (ความอ่อนแข็ง) และช่วงน้ำหนักเหยื่อที่คันรองรับ ซึ่งพิมพ์ไว้ที่โคนคัน</td></tr>
+          <tr><td>รอก</td><td>สปินนิ่ง</td><td>เหยื่อสดและเหยื่อปลอมน้ำหนักเบา ตีไกลได้ง่าย</td><td>ใส่สายแล้วไม่ควรบิดเป็นเกลียว ตั้งแรงเบรก (Drag) ให้ปลาดึงสายออกได้ก่อนสายขาด</td></tr>
+          <tr><td>รอก</td><td>เบทคาสติ้ง</td><td>ตีเหยื่อปลอมแม่นยำ ใช้กับเหยื่อหนักและปลาตัวใหญ่</td><td>ต้องฝึกคุมสปูลไม่ให้สายพันกัน (Backlash) ควรหัดในที่โล่งก่อน</td></tr>
+          <tr><td>สาย</td><td>สายเอ็น (Mono / Fluoro)</td><td>ตกเหยื่อสด ตกหน้าดิน เป็นสายหลักสำหรับมือใหม่</td><td>ยืดตัวได้ ผูกเงื่อนง่าย ทนการกระชากดี</td></tr>
+          <tr><td>สาย</td><td>สาย PE</td><td>ตีเหยื่อปลอม ตกระยะไกล ต้องการความไวต่อการสัมผัส</td><td>ยืดตัวน้อย เส้นเล็กแต่แรงดึงสูง มักต่อกับสายช็อคลีดเดอร์</td></tr>
+          <tr><td>ตัวเบ็ด</td><td>ตะขอเดี่ยว / ตะขอสามทาง</td><td>เดี่ยวสำหรับเหยื่อสดและปล่อยปลา ตะขอสามทางติดมากับเหยื่อปลอม</td><td>เบอร์ตัวเลขมาก ตัวเบ็ดยิ่งเล็ก (ในระบบส่วนใหญ่) เลือกตามปากและขนาดของปลา</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:2.25rem 0 .4rem">อุปกรณ์แต่ละชนิดทำอะไร</h3>
+    <p style="color:var(--muted);margin-bottom:1rem;max-width:44rem">รู้หน้าที่ของแต่ละชิ้น ก่อนตัดสินใจซื้อ และเลือกซื้อเท่าที่ใช้จริง</p>
+    <div class="grid">
+      <div class="panel"><span class="tag">คันเบ็ด</span><h3 style="margin-top:.6rem">ส่งแรงจากมือไปที่เหยื่อและปลา</h3><p>ตีเหยื่อออกไปไกลและแม่น รับสัมผัสปลากินเหยื่อ และช่วยรับแรงสู้ของปลา ความยาวมาก ตีไกลดี ความยาวน้อย คุมในที่แคบง่าย</p><p style="margin-top:.5rem"><b style="font-weight:500;color:var(--ink)">เลือกยังไง</b> ดูค่าน้ำหนักเหยื่อและสายที่คันรองรับ ซึ่งพิมพ์ไว้ที่โคนคัน และเลือกความอ่อนแข็งตามปลาเป้าหมาย</p></div>
+      <div class="panel"><span class="tag">รอก</span><h3 style="margin-top:.6rem">เก็บสาย ปล่อยสาย และหน่วงแรงปลา</h3><p>กรอสายเก็บเหยื่อ ปล่อยสายให้ปลาวิ่ง และใช้แรงเบรก (Drag) หน่วงปลาโดยสายไม่ขาด รอกสปินนิ่งใช้ง่าย รอกเบทคาสติ้งแม่นแต่ต้องฝึกคุมสปูล</p><p style="margin-top:.5rem"><b style="font-weight:500;color:var(--ink)">เลือกยังไง</b> เลือกขนาดให้เข้ากับคัน มือใหม่เริ่มที่รอกสปินนิ่งเบอร์กลาง และล้างน้ำจืดหลังใช้ทุกครั้ง</p></div>
+      <div class="panel"><span class="tag">สายเอ็น</span><h3 style="margin-top:.6rem">สายหลักที่ยืดตัวและให้อภัยง่าย</h3><p>ยืดตัวได้ ช่วยซับแรงกระชาก ผูกเงื่อนง่าย เหมาะกับเหยื่อสดและตกหน้าดิน และเป็นสายที่เหมาะกับมือใหม่ที่สุด</p><p style="margin-top:.5rem"><b style="font-weight:500;color:var(--ink)">เลือกยังไง</b> เบอร์ใหญ่ทนกว่าแต่ตีได้ใกล้ลง เลือกให้พอดีกับปลาที่คาดว่าจะได้ และเปลี่ยนเมื่อสายแข็งหรือเป็นรอย</p></div>
+      <div class="panel"><span class="tag">สาย PE</span><h3 style="margin-top:.6rem">สายถักที่ไวและแรงสูง</h3><p>ยืดตัวน้อย รู้สัมผัสเล็กๆ ที่ปลายสาย เส้นเล็กแต่รับแรงได้สูง นิยมใช้ตีเหยื่อปลอมและตกระยะไกล</p><p style="margin-top:.5rem"><b style="font-weight:500;color:var(--ink)">เลือกยังไง</b> ต้องต่อด้วยสายช็อคลีดเดอร์ เพราะสายถักมองเห็นง่ายและบาดกับฟันหรือหินได้</p></div>
+      <div class="panel"><span class="tag">สายช็อคลีดเดอร์</span><h3 style="margin-top:.6rem">สายต่อปลายที่ทนการเสียดสี</h3><p>ต่อระหว่างสาย PE กับเหยื่อ ช่วยพรางสายให้ปลามองไม่เห็นง่าย และทนฟัน เกล็ด และโขดหินที่เสียดสีสาย</p><p style="margin-top:.5rem"><b style="font-weight:500;color:var(--ink)">เลือกยังไง</b> ใช้ฟลูออโรคาร์บอนหรือเอ็นเส้นแข็ง ยาวประมาณช่วงแขนถึงหนึ่งช่วงคัน และเปลี่ยนเมื่อปลายสายเป็นรอย</p></div>
+      <div class="panel"><span class="tag">ตัวเบ็ด</span><h3 style="margin-top:.6rem">ตัวที่ยึดปลาไว้</h3><p>เกี่ยวปากปลาเมื่อสวนคัน มีแบบตะขอเดี่ยว ตะขอสองและสามทาง และแบบไม่มีเงี่ยง ที่ถอดง่ายและปลาบาดเจ็บน้อย</p><p style="margin-top:.5rem"><b style="font-weight:500;color:var(--ink)">เลือกยังไง</b> ขนาดตามปากปลาและเหยื่อ เลือกตะขอที่คมเสมอ ถ้าปลายตะขอทื่อให้เปลี่ยน</p></div>
+      <div class="panel"><span class="tag">ตะกั่วและทุ่น</span><h3 style="margin-top:.6rem">ควบคุมความลึกและตัวบอกการกินเหยื่อ</h3><p>ตะกั่วถ่วงให้เหยื่อจมถึงระดับที่ต้องการ ทุ่นลอยเหยื่อไว้ที่ความลึกคงที่ และกระดิกให้เห็นเมื่อปลากินเหยื่อ</p><p style="margin-top:.5rem"><b style="font-weight:500;color:var(--ink)">เลือกยังไง</b> ใช้ตะกั่วเบาที่สุดที่ยังจมได้ตามกระแสน้ำ ทุ่นขนาดเล็กไวกว่าทุ่นใหญ่</p></div>
+      <div class="panel"><span class="tag">เหยื่อ</span><h3 style="margin-top:.6rem">ตัวดึงดูดให้ปลากิน</h3><p>เหยื่อสดดึงดูดด้วยกลิ่นและรส เหยื่อปลอมเลียนแบบปลาเล็กหรือกบด้วยรูปร่าง สี และการเคลื่อนไหว แต่ละชนิดเหมาะกับปลาและชั้นน้ำต่างกัน</p><p style="margin-top:.5rem"><b style="font-weight:500;color:var(--ink)">เลือกยังไง</b> ดูหัวข้อเหยื่อด้านล่าง และถามบ่อว่าห้ามเหยื่อชนิดไหนบ้าง</p></div>
+      <div class="panel"><span class="tag">คีมและกรรไกรตัดสาย</span><h3 style="margin-top:.6rem">อุปกรณ์ปลดปลาและตัดสาย</h3><p>คีมปลดตะขอออกจากปากปลาโดยไม่ต้องใช้มือ ช่วยให้ปล่อยปลาเร็วและปลอดภัย กรรไกรสำหรับตัดสาย PE โดยเฉพาะ เพราะกรรไกรทั่วไปตัดไม่ขาด</p><p style="margin-top:.5rem"><b style="font-weight:500;color:var(--ink)">เลือกยังไง</b> คีมปากเรียวยาวเหมาะที่สุด ใส่สายคล้องไว้กับกระเป๋าเพื่อไม่ให้ตกน้ำ</p></div>
+      <div class="panel"><span class="tag">สวิงช้อนปลา</span><h3 style="margin-top:.6rem">ช่วยยกปลาขึ้นอย่างปลอดภัย</h3><p>ช้อนปลาที่ดึงมาถึงริมฝั่งหรือขอบเรือ ลดโอกาสสายขาดตอนยกปลา และช่วยให้ปลาถูกจับน้อยครั้งก่อนปล่อย</p><p style="margin-top:.5rem"><b style="font-weight:500;color:var(--ink)">เลือกยังไง</b> เลือกตาข่ายแบบยางที่ไม่พันตะขอ และขนาดปากสวิงใหญ่กว่าปลาที่คาดว่าจะได้</p></div>
+      <div class="panel"><span class="tag">กล่องและกระเป๋าเก็บของ</span><h3 style="margin-top:.6rem">จัดเก็บเหยื่อและอุปกรณ์เล็กๆ</h3><p>แยกเหยื่อปลอม ตัวเบ็ด ตะกั่ว และของเล็กๆ ไม่ให้ปนและพันกัน หยิบเปลี่ยนได้เร็วระหว่างตก</p><p style="margin-top:.5rem"><b style="font-weight:500;color:var(--ink)">เลือกยังไง</b> เลือกกล่องที่ปิดแน่น ผนังกันได้ ผึ่งเหยื่อให้แห้งก่อนปิดเพื่อไม่ให้ตะขอขึ้นสนิม</p></div>
+      <div class="panel"><span class="tag">เสื้อชูชีพและอุปกรณ์ปกป้อง</span><h3 style="margin-top:.6rem">ปกป้องคนก่อนปกป้องปลา</h3><p>เสื้อชูชีพสำคัญเมื่อตกบนเรือหรือโขดหิน หมวกและแว่นกันแสงช่วยลดแดดและช่วยเห็นปลาใต้น้ำ รองเท้ากันลื่นสำคัญบนโขดหินเปียก</p><p style="margin-top:.5rem"><b style="font-weight:500;color:var(--ink)">เลือกยังไง</b> ไม่ควรประหยัดกับของพวกนี้ แม้เป็นการตกใกล้ฝั่ง</p></div>
+    </div>
+
+    <h3 style="margin:2.25rem 0 .75rem">เงื่อนที่จำเป็น</h3>
+    <details open>
+      <summary>เงื่อนผูกตะขอ (Palomar Knot)</summary>
+      <div class="body">
+        <ol class="steps">
+          <li>พับสายเป็นสองชั้น ยาวประมาณ 15 ซม. แล้วสอดปลายที่พับผ่านรูตาเบ็ด</li>
+          <li>ผูกเงื่อนปมธรรมดา (Overhand) ให้หลวม โดยให้ห่วงสายที่เหลือห้อยอยู่</li>
+          <li>สอดห่วงสายผ่านตัวตะขอทั้งตัวลงมาจนพ้นหัวตะขอ</li>
+          <li>ทาน้ำลายที่เงื่อน ดึงสายหลักและปลายสายให้แน่น แล้วตัดปลายเหลือเล็กน้อย</li>
+        </ol>
+        <p class="vid">วิดีโอสอนผูกเงื่อน: ใส่ลิงก์คลิปของคุณที่นี่</p>
+      </div>
+    </details>
+    <details>
+      <summary>เงื่อนตีเหยื่อปลอม (Non-slip Loop Knot)</summary>
+      <div class="body">
+        <p style="color:var(--muted);font-size:.95rem">เงื่อนห่วงเปิดไม่รัดแน่นกับตัวเหยื่อ ทำให้เหยื่อปลอมเคลื่อนไหวอิสระใต้น้ำ เช่น ปลั๊กและกบยาง</p>
+        <ol class="steps">
+          <li>ผูกปมธรรมดาหลวมๆ ที่สายหลักห่างจากปลายสายประมาณ 10 ซม.</li>
+          <li>สอดปลายสายผ่านรูตาเบ็ดของเหยื่อ แล้วย้อนกลับมาสอดผ่านปมที่ผูกไว้</li>
+          <li>พันปลายสายรอบสายหลัก 3 ถึง 5 รอบ</li>
+          <li>สอดปลายสายกลับเข้าไปในปมเดิมทางเดียวกับที่ออกมา ดึงสายหลักให้ปมรัดแน่น</li>
+          <li>ปรับขนาดห่วงให้เล็กพอเหมาะ ตัดปลายสายส่วนเกิน</li>
+        </ol>
+        <p class="vid">วิดีโอสอนผูกเงื่อน: ใส่ลิงก์คลิปของคุณที่นี่</p>
+      </div>
+    </details>
+    <details>
+      <summary>เงื่อนต่อสาย PE กับช็อคลีดเดอร์ (FG Knot)</summary>
+      <div class="body">
+        <p style="color:var(--muted);font-size:.95rem">เงื่อนเรียบบาง ผ่านไกด์คันได้ลื่น ใช้กับการตีเหยื่อปลอมสาย PE ต้องฝึกหลายรอบจึงจะแน่น</p>
+        <ol class="steps">
+          <li>จับสายช็อคลีดเดอร์ตึงไว้ แล้วนำสาย PE วางพาดข้าม</li>
+          <li>ถักสาย PE สลับขึ้น-ลงรอบสายช็อคลีดเดอร์ให้ครบประมาณ 15 ถึง 20 ครั้ง ดึงให้แนบเสมอ</li>
+          <li>ล็อกด้วยฮาล์ฟฮิตช์รอบสาย PE หลายรอบ</li>
+          <li>ตัดปลาย แล้วดึงทดสอบแรงด้วยมือก่อนใช้งานจริง</li>
+        </ol>
+        <p class="vid">วิดีโอสอนผูกเงื่อน: ใส่ลิงก์คลิปของคุณที่นี่ เงื่อนนี้ควรดูจากวิดีโอประกอบ</p>
+      </div>
+    </details>
+
+    <h3 style="margin:2.25rem 0 .75rem">เหยื่อและการเลือกใช้</h3>
+    <div class="grid">
+      <div class="panel">
+        <span class="tag">เหยื่อสด</span>
+        <h3 style="margin-top:.6rem">ไส้เดือน กุ้ง ปลาสด</h3>
+        <p>ได้ผลกับปลาที่หากินตามกลิ่น เช่น ปลานิล ปลาสวาย และปลาหน้าดิน เหมาะมือใหม่เพราะไม่ต้องควบคุมการเล่นเหยื่อ</p>
+      </div>
+      <div class="panel">
+        <span class="tag">ปลั๊ก</span>
+        <h3 style="margin-top:.6rem">เหยื่อปลอมทรงปลา</h3>
+        <p>เลียนแบบปลาเล็กที่ว่ายผ่าน มีทั้งชนิดลอยและจม ใช้กับปลานักล่า เช่น ช่อน ชะโด กระพง เลือกความลึกที่เหยื่อดำตามสภาพน้ำ</p>
+      </div>
+      <div class="panel">
+        <span class="tag">กบยาง</span>
+        <h3 style="margin-top:.6rem">เหยื่อผิวน้ำ ตะขอซ่อน</h3>
+        <p>ตีเหนือหญ้า สาหร่าย หรือไม้จมน้ำ ได้โดยไม่ติดง่าย เหมาะกับช่อนและชะโดที่ซุ่มตามที่รก</p>
+      </div>
+      <div class="panel">
+        <span class="tag">สปูน</span>
+        <h3 style="margin-top:.6rem">เหยื่อโลหะแบนสะท้อนแสง</h3>
+        <p>ตีไกลและกวาดน้ำได้ครอบคลุม เหมาะกับปลาที่กินปลาเล็กทั้งน้ำจืดและน้ำเค็มเมื่อเหยื่อธรรมชาติมีมาก</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- เทคนิค -->
+  <section class="sec wrap view" id="technique">
+    <div class="sec-head">
+      <span class="label">Techniques &amp; Masterclass</span>
+      <h2>เทคนิคและวิธีตกปลาขั้นสูง</h2>
+      <p>เลือกประเภทการตก แล้วดูปลาเป้าหมาย อุปกรณ์ และจังหวะการเล่นเหยื่อ</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="ประเภทการตกปลา" id="techTabs"></div>
+    <div class="panel tp" id="techPanel" role="tabpanel" aria-live="polite"></div>
+    <p class="note" style="margin-top:1rem">ทุกเทคนิคมีพื้นที่สำหรับวิดีโอสอนแบบทีละขั้น โดยแนะนำให้ถ่ายมุมใต้น้ำเพื่อให้เห็นการทำงานของเหยื่อ</p>
+  </section>
+
+  <!-- คู่มือปลา -->
+  <section class="sec wrap view" id="fish">
+    <div class="sec-head">
+      <span class="label">Fish Collection Book</span>
+      <h2>สมุดสะสมปลาและแหล่งน้ำ</h2>
+      <p>ตกปลาชนิดไหนได้ ก็กดโหลดรูปปลาตัวนั้นลงสมุด การ์ดจะเปลี่ยนจากภาพเงาเป็นรูปของคุณ ครบทุกชนิดแล้วจะเต็มสมุด</p>
+    </div>
+    <div class="panel book-head">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap"><strong style="font:500 1.15rem var(--f-display)">สะสมแล้ว <span id="bookCount" style="font-family:var(--f-data)">0 / 0</span></strong><span class="label" id="bookWho">สมุดของคุณ</span></div>
+      <div class="prog" aria-hidden="true"><i id="bookBar" style="width:0%"></i></div>
+      <p class="note" id="bookNote">รูปในสมุดเป็นของคุณคนเดียว คนอื่นมองไม่เห็น</p>
+    </div>
+    <div class="chips" id="fishChips" role="group" aria-label="กรองตามประเภทน้ำ"></div>
+    <div class="grid" id="fishGrid"></div>
+
+    <h3 style="margin:2.5rem 0 .4rem">จุดตกปลายอดนิยม</h3>
+    <p style="color:var(--muted);margin-bottom:1rem;max-width:44rem">รวบรวมจากบทความและไดเรกทอรีของนักตกปลา กดกรองตามประเภทแหล่งน้ำ</p>
+    <div class="panel mapbox">
+      <div class="mapctl">
+        <div class="field"><label class="label" for="mapProv">จังหวัด (ดูแหล่งน้ำของจังหวัด)</label><select id="mapProv"></select></div>
+        <div class="field"><label class="label" for="mapScope">ชุดข้อมูล</label><select id="mapScope"><option value="pop">จุดยอดนิยม 13 แห่ง</option><option value="all">แหล่งน้ำสำคัญทุกจังหวัด</option></select></div>
+        <div class="field"><label class="label" for="mapOrigin">จังหวัดที่คุณอยู่ (เรียงตามระยะ)</label><select id="mapOrigin"></select></div>
+        <div class="field"><label class="label" for="mapRadius">ระยะจากจุดนั้น</label><select id="mapRadius" disabled><option value="0">ทุกระยะ</option><option value="100">ภายใน 100 กม.</option><option value="250">ภายใน 250 กม.</option><option value="500">ภายใน 500 กม.</option></select></div>
+      </div>
+      <div class="chips" id="spotChips" role="group" aria-label="กรองประเภทจุดตกปลา"></div>
+      <div class="mapwrap">
+        <svg id="thMap" viewBox="0 0 340 610" role="group" aria-label="แผนที่ประเทศไทยแบบย่อ พร้อมหมุดจุดตกปลา"></svg>
+        <div class="mapside">
+          <div class="mapkey" aria-hidden="true"><span><i class="k pond"></i>บ่อตกปลา</span><span><i class="k res"></i>อ่างเก็บน้ำและแม่น้ำ</span><span><i class="k sea"></i>ทะเล</span></div>
+          <div class="mapinfo" id="mapInfo" aria-live="polite">กดหมุดบนแผนที่เพื่อดูรายละเอียดและเปิดใน Google Maps</div>
+          <p class="note" id="mapCount"></p>
+        </div>
+      </div>
+      <p class="note">แผนที่นี้เป็นแผนผังย่อของประเทศไทย ตำแหน่งหมุดอยู่ระดับจังหวัดหรือพื้นที่ ไม่ใช่พิกัดจริงของบ่อ รายการ "แหล่งน้ำสำคัญทุกจังหวัด" เป็นแหล่งน้ำขนาดใหญ่ที่รวบรวมจากความรู้ทั่วไป ยังไม่ได้ตรวจกับแหล่งอ้างอิงว่านักตกปลานิยมไปหรืออนุญาตให้ตก และระยะที่แสดงเป็นเส้นตรงโดยประมาณ ฝังแผนที่ Google ลงในหน้านี้ไม่ได้ จึงมีปุ่มเปิดใน Google Maps เพื่อดูพิกัดจริงและเส้นทาง หน้านี้ใช้ตำแหน่งจริงของเครื่องไม่ได้ จึงให้เลือกจุดที่คุณอยู่ใกล้ที่สุดแทน</p>
+    </div>
+    <div class="grid" id="spotGrid" style="margin-top:1rem"></div>
+    <div style="margin-top:1rem"><button type="button" class="btn line" id="spotMore" hidden>แสดงเพิ่ม</button></div>
+    <p class="note" id="spotEmpty" hidden style="margin-top:1rem">ไม่มีจุดตกปลาตามเงื่อนไขนี้ ลองเลือกประเภทอื่นหรือขยายระยะ</p>
+    <div class="panel" style="margin-top:1rem">
+      <h3>ช่วงเวลาและข้อควรรู้ก่อนไป</h3>
+      <ul>
+        <li>ทะเล: ปลาส่วนใหญ่กินดีช่วงเดือนตุลาคมถึงมีนาคม แหล่งข้อมูลระบุว่าแถบพัทยาปลอดมรสุมในช่วงนี้</li>
+        <li>น้ำจืด: ช่วงหน้าหนาวปลากินช้าลง และช่วงฤดูฝนมักตกได้ปลามากกว่า</li>
+        <li>บ่อตกปลาหลายแห่งให้ปล่อยปลากลับทุกตัว ค่าเข้าวันละประมาณ 1,000 ถึง 3,500 บาท ราคาและกติกาเปลี่ยนได้ ควรโทรถามบ่อก่อนไปทุกครั้ง</li>
+        <li>จุดในอุทยานและเขื่อนอาจมีข้อกำหนดเฉพาะ ตรวจกับเจ้าหน้าที่ก่อนลงตก</li>
+      </ul>
+      <p style="margin-top:.8rem;font-size:.85rem">ที่มาของข้อมูล:
+        <a href="https://thaiangler.com/parks" target="_blank" rel="noopener">ThaiAngler</a>,
+        <a href="https://www.travelstart.co.za/blog/fishing-in-thailand/" target="_blank" rel="noopener">Travelstart</a>,
+        <a href="https://www.baityourhook.com/fishing-in-thailand" target="_blank" rel="noopener">Bait Your Hook</a></p>
+    </div>
+
+    <h3 style="margin:2.5rem 0 .75rem">ประเภทแหล่งตกปลาและข้อควรรู้</h3>
+    <div class="grid">
+      <div class="panel">
+        <span class="tag">บ่อตกปลาเชิงพาณิชย์</span>
+        <h3 style="margin-top:.6rem">บ่อเหมา บ่อกะพง บ่อสวาย</h3>
+        <p>เหมาะกับมือใหม่เพราะมีปลาให้ตกแน่นอน คิดค่าเข้าเป็นชั่วโมงหรือเหมาวัน ก่อนไปให้ถามเรื่องกติกา เช่น ชนิดเหยื่อที่อนุญาต การปล่อยปลา และจำนวนที่นำกลับบ้านได้</p>
+      </div>
+      <div class="panel">
+        <span class="tag">เขื่อนและอ่างเก็บน้ำ</span>
+        <h3 style="margin-top:.6rem">พื้นที่ของหน่วยงานรัฐ</h3>
+        <p>หลายแห่งต้องขออนุญาตหรือซื้อบัตรก่อนลงตก และบางช่วงห้ามจับสัตว์น้ำ ให้สอบถามสำนักงานของเขื่อนหรือเจ้าหน้าที่ในพื้นที่ล่วงหน้า</p>
+      </div>
+      <div class="panel">
+        <span class="tag">แม่น้ำและคลอง</span>
+        <h3 style="margin-top:.6rem">ท่าน้ำและแหล่งน้ำสาธารณะ</h3>
+        <p>ระดับน้ำและกระแสเปลี่ยนตามฤดูกาล ปากแม่น้ำได้รับอิทธิพลน้ำขึ้นน้ำลง ควรเช็กระดับน้ำก่อนออกทริปทุกครั้ง</p>
+      </div>
+      <div class="panel">
+        <span class="tag">ชายหาดและเกาะแก่ง</span>
+        <h3 style="margin-top:.6rem">ทะเลและชายฝั่ง</h3>
+        <p>อุทยานทางทะเลและพื้นที่คุ้มครองมีข้อห้ามเรื่องการตกปลา ตรวจประกาศของพื้นที่และกรมประมงก่อนไป และเช็กคลื่นลมให้ปลอดภัย</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:1rem">พิกัดจริงของแต่ละแหล่งยังไม่ได้ใส่ไว้ที่นี่ เมื่อมีข้อมูลจากสมาชิกหรือผู้ดูแล สามารถเพิ่มเป็นแผนที่และรายการสถานที่ได้</p>
+  </section>
+
+  <!-- เลือกสายและเหยื่อ -->
+  <section class="sec wrap view" id="selector">
+    <div class="sec-head">
+      <span class="label">Rigging &amp; Tackle Selector</span>
+      <h2>เลือกสาย ตะขอ และเหยื่อตามชนิดปลา</h2>
+      <p>เลือกชนิดปลากับแหล่งน้ำ ระบบจะแสดงขนาดสายหลัก สายช็อคลีดเดอร์ ตะขอ และเหยื่อที่เหมาะสมเป็นจุดเริ่มต้น</p>
+    </div>
+    <div class="two">
+      <form class="panel" id="selForm" style="display:grid;gap:.9rem" onsubmit="return false">
+        <div class="field"><label class="label" for="selFish">ชนิดปลา</label><select id="selFish"></select></div>
+        <div class="field"><label class="label" for="selWater">แหล่งน้ำ</label><select id="selWater"></select></div>
+        <p class="note">ตัวเลขทั้งหมดเป็นแนวทางทั่วไปสำหรับเริ่มต้น ให้ดูค่าที่พิมพ์บนคันและรอกของคุณ และถามกติกาของบ่อหรือเจ้าหน้าที่ในพื้นที่ก่อน</p>
+        <details style="background:transparent">
+          <summary style="padding:.6rem 0;font-size:.95rem">อ่านเลขเบอร์ตะขอและสาย</summary>
+          <div class="body" style="padding:0 0 .5rem;font-size:.9rem;color:var(--muted)">
+            <p>เบอร์ตะขอแบบตัวเลขเดี่ยว (เช่น 8, 4, 2) ตัวเลขมากยิ่งเล็ก ส่วนเบอร์ที่มี /0 (เช่น 1/0, 4/0) ตัวเลขมากยิ่งใหญ่ ผู้ผลิตแต่ละยี่ห้อขนาดอาจต่างกันเล็กน้อย</p>
+            <p>สาย PE ระบุเป็นเบอร์ (เช่น 1.5) ยิ่งเบอร์มากยิ่งเส้นใหญ่และแรงดึงสูง ส่วนปอนด์ (lb) คือแรงดึงที่สายรับได้</p>
+          </div>
+        </details>
+      </form>
+      <div class="panel out" id="selOut" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ความปลอดภัย -->
+  <section class="sec wrap view" id="safety">
+    <div class="sec-head">
+      <span class="label">Safety &amp; First Aid</span>
+      <h2>ความปลอดภัยและปฐมพยาบาล</h2>
+      <p>วิธีรับมือเมื่อตะขอเกี่ยวผิวหนัง และเมื่อโดนเงี่ยงปลาที่มีพิษแทง ข้อมูลนี้เป็นความรู้เบื้องต้น ไม่แทนการตรวจของแพทย์</p>
+    </div>
+    <div class="alert" role="note">
+      <h3>เหตุฉุกเฉิน โทร 1669</h3>
+      <ul>
+        <li>หายใจลำบาก หน้ามืด เป็นลม ใจสั่น คลื่นไส้อาเจียนมาก หรือหน้าและคอบวม</li>
+        <li>เลือดไหลไม่หยุดหลังกดแผลต่อเนื่อง 10 ถึง 15 นาที</li>
+        <li>ตะขอหรือเงี่ยงเข้าตา หน้า คอ หน้าอก ท้อง</li>
+      </ul>
+    </div>
+
+    <h3 style="margin:2.25rem 0 .4rem">เมื่อตะขอเกี่ยวผิวหนัง</h3>
+    <p style="color:var(--muted);margin-bottom:1rem;max-width:44rem">ถ้าไม่เข้าข้อห้ามด้านล่าง ตะขอเดี่ยวที่ฝังตื้นถอดเองได้ในบางกรณี แต่ถ้าไม่แน่ใจ ให้ไปโรงพยาบาลดีกว่า</p>
+    <div class="alert" style="margin-bottom:1rem">
+      <h3>ห้ามถอดเอง ให้ไปโรงพยาบาลเมื่อ</h3>
+      <ul>
+        <li>ตะขอเข้าตา หน้า ปาก คอ</li>
+        <li>ใกล้ข้อต่อ เส้นเอ็น หรือเส้นเลือด เช่น นิ้วชา ขยับไม่ได้ หรือเลือดออกมาก</li>
+        <li>ตะขอฝังลึกจนมองไม่เห็นปลายเงี่ยง หรือเป็นตะขอสามทางที่ฝังหลายตัว</li>
+        <li>ผู้ที่เป็นเบาหวาน ภูมิคุ้มกันต่ำ หรือเด็กเล็ก</li>
+      </ul>
+      <p style="font-size:.9rem">ระหว่างรอ ตัดสายเบ็ดออก ห้ามดึงหรือขยับตะขอ แล้วปิดตะขอด้วยผ้าก๊อซและติดเทปให้อยู่นิ่ง</p>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <span class="tag">ก่อนเริ่ม</span><h3 style="margin-top:.6rem">เตรียมตัว</h3>
+        <ol class="steps" style="margin-top:.4rem">
+          <li>ใช้คีมตัดสายเบ็ดออกจากตะขอ ไม่ดึงสายไปมา</li>
+          <li>ถ้าเป็นตะขอสามทาง ตัดตะขอที่ยังไม่ฝังออกด้วยคีมตัดลวดก่อน</li>
+          <li>ล้างมือ ล้างแผลด้วยน้ำสะอาดและสบู่</li>
+          <li>สวมแว่นป้องกัน เพราะตะขออาจเด้งออกมาเร็ว</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <span class="tag">เทคนิค 1</span><h3 style="margin-top:.6rem">ถอยออกทางเดิม (Retrograde)</h3>
+        <p>ใช้เมื่อเงี่ยงยังไม่ฝังเข้าเนื้อ ปลายตะขอเพิ่งแทงตื้น</p>
+        <ol class="steps" style="margin-top:.4rem">
+          <li>กดส่วนโค้งของตะขอลงเล็กน้อย ให้เงี่ยงหลุดจากเนื้อ</li>
+          <li>หมุนและถอยตะขอออกตามแนวทางที่เข้ามา</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <span class="tag">เทคนิค 2</span><h3 style="margin-top:.6rem">ดึงด้วยเอ็น (Trick-String Pull)</h3>
+        <p>ใช้กับตะขอเดี่ยวที่ฝังตื้น เป็นวิธีที่ใช้เอ็นช่วยกระตุก</p>
+        <ol class="steps" style="margin-top:.4rem">
+          <li>สอดเอ็นยาวราวหนึ่งศอกคล้องส่วนโค้งของตะขอ แล้วพันปลายเอ็นกับนิ้วมือข้างที่ถนัดให้แน่น</li>
+          <li>ใช้นิ้วอีกข้างกดก้านตะขอลงให้ใกล้แนบผิว เพื่อให้เงี่ยงหลุดจากเนื้อ</li>
+          <li>กระตุกเอ็นเร็วและแรงตามแนวขนานกับก้านตะขอ ไปทางเดียวกับก้านตะขอ</li>
+          <li>หันตะขอออกจากหน้าและคนอื่นทุกครั้ง</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <span class="tag">เทคนิค 3</span><h3 style="margin-top:.6rem">ดันทะลุแล้วตัดเงี่ยง (Push-through)</h3>
+        <p>ใช้เมื่อเงี่ยงฝังลึก ต้องดันตะขอให้ปลายโผล่อีกด้านของผิว ตัดเงี่ยงออกด้วยคีม แล้วถอยตะขอออก วิธีนี้เจ็บและเสี่ยง มักต้องฉีดยาชาก่อน จึงควรให้แพทย์หรือพยาบาลทำ</p>
+      </div>
+      <div class="panel">
+        <span class="tag">เทคนิค 4</span><h3 style="margin-top:.6rem">ใช้เข็มครอบเงี่ยง (Needle-cover)</h3>
+        <p>สอดเข็มเบอร์ใหญ่ครอบเงี่ยงเพื่อไม่ให้เกี่ยวเนื้อตอนถอย ต้องใช้อุปกรณ์ปลอดเชื้อและฝึกฝน จึงเป็นวิธีที่แพทย์ใช้ ไม่แนะนำให้ทำเองที่ริมน้ำ</p>
+      </div>
+      <div class="panel">
+        <span class="tag">หลังถอด</span><h3 style="margin-top:.6rem">ดูแลแผล</h3>
+        <ol class="steps" style="margin-top:.4rem">
+          <li>ล้างแผลด้วยน้ำสะอาด ใส่ยาฆ่าเชื้อ และปิดแผล</li>
+          <li>ถามแพทย์หรือเภสัชกรเรื่องวัคซีนบาดทะยัก โดยเฉพาะถ้าตะขอเปื้อนโคลน เหยื่อสด หรือน้ำทะเล</li>
+          <li>เฝ้าดูอาการติดเชื้อ เช่น บวม แดง ร้อน ปวดมากขึ้น มีหนองหรือไข้ ถ้าเป็นให้ไปพบแพทย์</li>
+          <li>ผู้เป็นเบาหวานหรือโรคตับควรให้แพทย์ดูแผลที่ได้จากน้ำจืดหรือน้ำทะเลทุกครั้ง</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3 style="margin:2.5rem 0 .4rem">เมื่อโดนเงี่ยงปลาที่มีพิษแทง</h3>
+    <p style="color:var(--muted);margin-bottom:1rem;max-width:44rem">ปลาที่มีเงี่ยงแหลมที่ครีบอกและครีบหลัง เช่น ปลากด ปลาดุก ปลากดทะเล ปลาดุกทะเล ปลากระเบน ปลาสิงโต และปลาหิน เงี่ยงมีพิษหรือเมือกที่ทำให้ปวดแสบมาก แผลบวม และติดเชื้อได้ ชื่อปลาเรียกต่างกันตามภาค (เช่น ปลายีนส์ ปลาตุก) ถ้าไม่แน่ใจว่าเป็นปลาอะไร ให้ทำตามขั้นตอนเดียวกัน</p>
+    <div class="grid">
+      <div class="panel">
+        <span class="tag">ทันที</span><h3 style="margin-top:.6rem">หยุดเลือดและดูเงี่ยง</h3>
+        <ol class="steps" style="margin-top:.4rem">
+          <li>ถอยห่างจากปลา ปลาที่ตายแล้วก็ยังแทงได้</li>
+          <li>กดแผลแน่นต่อเนื่อง 10 ถึง 15 นาทีเพื่อห้ามเลือด</li>
+          <li>เศษเงี่ยงที่ตื้นและเห็นชัด ใช้คีมคีบออกได้ ถ้าฝังลึก ใกล้ข้อ หรืออยู่ที่หน้าอกหรือท้อง ห้ามดึง ให้ไปโรงพยาบาล</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <span class="tag">ลดปวด</span><h3 style="margin-top:.6rem">แช่น้ำร้อน</h3>
+        <p>แช่ส่วนที่โดนในน้ำร้อนเท่าที่ทนได้ ประมาณ 40 ถึง 45 องศาเซลเซียส ครั้งละราว 30 นาที ไม่เกิน 90 นาที เพื่อลดปวด ทดสอบอุณหภูมิน้ำด้วยข้อศอกหรือมืออีกข้างที่ไม่ได้บาดเจ็บ เพราะบริเวณแผลอาจชาจนไม่รู้สึกร้อนและลวกได้ ห้ามประคบเย็น</p>
+      </div>
+      <div class="panel">
+        <span class="tag">ทำความสะอาด</span><h3 style="margin-top:.6rem">ล้างแผล</h3>
+        <p>ล้างด้วยน้ำสะอาดจำนวนมาก แล้วปิดแผลหลวมๆ ให้พบแพทย์เพื่อตรวจว่ามีเศษเงี่ยงค้างหรือไม่ และถามเรื่องบาดทะยัก เพราะแผลจากเงี่ยงปลาติดเชื้อได้แม้ผ่านไปหลายวัน</p>
+      </div>
+      <div class="alert">
+        <h3>ห้ามทำ</h3>
+        <ul>
+          <li>ห้ามกรีดแผลหรือดูดพิษด้วยปาก</li>
+          <li>ห้ามประคบน้ำแข็ง</li>
+          <li>ห้ามพอกแผลด้วยสมุนไพร ยาฆ่าเชื้อสูตรเข้มข้น หรือสิ่งอื่นที่ไม่สะอาด</li>
+          <li>ห้ามดึงเงี่ยงที่ฝังลึก</li>
+        </ul>
+      </div>
+      <div class="alert">
+        <h3>ไปพบแพทย์เมื่อ</h3>
+        <ul>
+          <li>ปวดบวมมากขึ้นหรือลามขึ้นเรื่อยๆ ภายในไม่กี่ชั่วโมง</li>
+          <li>แผลลึก หรือสงสัยว่ามีเศษเงี่ยงค้าง</li>
+          <li>มีไข้ หนอง หรือแผลแดงร้อนในวันถัดไป</li>
+          <li>เป็นเบาหวาน โรคตับ หรือภูมิคุ้มกันต่ำ</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:2.5rem 0 .75rem">ป้องกันก่อนเกิดเหตุ</h3>
+    <div class="grid">
+      <div class="panel"><h3>จับปลาอย่างปลอดภัย</h3><p>ใช้คีมจับปากหรือผ้าเปียกรองมือ จับปลามีเงี่ยงโดยไม่แตะครีบอกและครีบหลัง และใช้คีมปลดตะขอแทนมือเปล่า</p></div>
+      <div class="panel"><h3>ระวังตะขอระหว่างตีเหยื่อ</h3><p>มองรอบตัวก่อนเหวี่ยงคัน สวมแว่นกันแสงและหมวก และเก็บตะขอเข้าที่ทุกครั้งที่หยุดตก</p></div>
+      <div class="panel"><h3>เตรียมชุดปฐมพยาบาล</h3><p>พกคีม คีมตัดสายเบ็ด ผ้าก๊อซ เทปปิดแผล น้ำสะอาด ยาฆ่าเชื้อ และเบอร์ฉุกเฉิน ไม่ไปตกคนเดียวในที่เปลี่ยว</p></div>
+    </div>
+    <p class="note" style="margin-top:1.5rem">ข้อมูลเทคนิคถอดตะขอและการแช่น้ำร้อนอ้างอิงจากบทความทางการแพทย์ตามลิงก์ด้านล่าง ส่วนรายการที่ควรไปโรงพยาบาลเป็นหลักปฏิบัติทั่วไป ไม่ใช่คำแนะนำทางการแพทย์เฉพาะบุคคลและไม่แทนการรักษาโดยแพทย์ หากไม่แน่ใจ ให้ปรึกษาแพทย์หรือโทร 1669</p>
+    <p style="margin-top:.6rem;font-size:.85rem;color:var(--muted)">ที่มาของข้อมูล:
+      <a href="https://www.statenislandem.com/education-of-the-week/57-fish-hook-removal" target="_blank" rel="noopener">Fishhook Removal Techniques</a>,
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8771152" target="_blank" rel="noopener">Removal of Embedded Fishhook (PMC)</a>,
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3634300" target="_blank" rel="noopener">Catfish spine envenomation (PMC)</a>,
+      <a href="https://medlineplus.gov/ency/article/002853.htm" target="_blank" rel="noopener">MedlinePlus: Stingray sting</a>,
+      <a href="https://dan.org/alert-diver/article/marine-envenomations-vertebrates/" target="_blank" rel="noopener">DAN: Marine Envenomations</a></p>
+  </section>
+
+  <!-- ชุมชน -->
+  <section class="sec wrap view" id="community">
+    <div class="sec-head">
+      <span class="label">Community</span>
+      <h2>ชุมชนคนตกปลา</h2>
+      <p>ที่พูดคุยของคนรักการตกปลา ถามปัญหา แลกเปลี่ยนเทคนิค แชร์จุดตกปลา และอวดปลาที่ได้ ตอบกันได้ทุกคนที่เข้ามา</p>
+    </div>
+    <div class="two">
+      <div style="display:grid;gap:1rem;min-width:0">
+        <div class="cfilter" id="cFilter" role="group" aria-label="กรองหมวดกระทู้"></div>
+        <p class="note" id="cNote">กำลังโหลดกระทู้</p>
+        <div id="threads"></div>
+      </div>
+      <div style="display:grid;gap:1rem;min-width:0">
+        <form class="panel" id="postForm" style="display:grid;gap:.9rem">
+          <h3>ตั้งกระทู้ใหม่</h3>
+          <div class="field"><label class="label" for="pType">หมวด</label><select id="pType"></select></div>
+          <div class="field"><label class="label" for="pTitle">หัวข้อ</label><input id="pTitle" type="text" maxlength="90" required placeholder="เช่น ผูกเงื่อน FG ไม่แน่นทำยังไง"></div>
+          <div class="field"><label class="label" for="pBody">รายละเอียด</label><textarea id="pBody" required maxlength="1500" placeholder="เล่าสถานที่ อุปกรณ์ สภาพน้ำ และสิ่งที่อยากรู้"></textarea></div>
+          <button class="btn solid" type="submit" id="pSubmit" disabled>โพสต์กระทู้</button>
+        </form>
+        <div class="panel">
+          <h3>กติกาชุมชน</h3>
+          <ul>
+            <li>พูดคุยสุภาพ ช่วยเหลือมือใหม่ ไม่ตัดสินกัน</li>
+            <li>ไม่โฆษณาขายของ และไม่โพสต์ข้อมูลส่วนตัวของผู้อื่น</li>
+            <li>ปลาที่ไม่ได้ต้องการนำกลับ ขอให้ปล่อยอย่างระมัดระวัง</li>
+            <li>เรื่องแผลหรือพิษจากปลา ให้ไปพบแพทย์ อย่ารอคำตอบในกระทู้</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <strong style="font-family:var(--f-display);font-weight:500;color:var(--ink)">ท่าเบ็ด</strong>
+    <span>ตกแล้วปล่อยเมื่อไม่ได้ต้องการนำกลับ และเก็บขยะและเศษสายเบ็ดกลับทุกครั้ง ตรวจกฎของพื้นที่และประกาศของกรมประมงก่อนออกทริป</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  /* contour lines in hero */
+  var svg = document.getElementById('contours'), d = '';
+  for (var i = 0; i < 9; i++) {
+    var y = 40 + i * 58, p = 'M0 ' + y;
+    for (var x = 0; x <= 1200; x += 100) {
+      var yy = y + Math.sin((x / 190) + i * 0.7) * (14 + i * 2.2);
+      p += ' L' + x + ' ' + yy.toFixed(1);
+    }
+    d += '<path d="' + p + '" fill="none" stroke="var(--contour)" stroke-width="1.2" stroke-linejoin="round" opacity="' + (0.9 - i * 0.07).toFixed(2) + '"/>';
+  }
+  svg.innerHTML = d;
+
+  /* techniques */
+  var tech = [
+    { id: 'bottom', name: 'ตกหน้าดิน / สวายบ่อ', fish: 'ปลาสวาย ปลานิล ปลาหน้าดินในบ่อและแม่น้ำ',
+      gear: 'คันกลาง-แข็ง รอกสปินนิ่งขนาดกลาง สายเอ็นเบอร์ใหญ่กว่าเหยื่อปลอม ตะขอเดี่ยว ตะกั่วถ่วง',
+      how: ['ผูกตะกั่วถ่วงให้เหยื่อจมถึงพื้น เว้นสายเหนือตะกั่วให้เหยื่อลอยเหนือพื้นเล็กน้อย', 'ร้อยเหยื่อสดให้ปิดตัวตะขอ ตีเหยื่อลงจุดที่ต้องการ', 'ตั้งสายให้ตึงพอรู้สัมผัส เมื่อคันกระตุกต่อเนื่องจึงยกคันสวนเบาๆ'],
+      tip: 'โรยเหยื่อล่อรอบจุดตกก่อนเริ่ม ช่วยให้ปลารวมตัวและกินต่อเนื่อง' },
+    { id: 'lure', name: 'ตีเหยื่อปลอมน้ำจืด', fish: 'ช่อน ชะโด กระพงขาว ปลานักล่าในบ่อ เขื่อน และแม่น้ำ',
+      gear: 'คันสปินนิ่งหรือเบทคาสติ้ง สาย PE ต่อช็อคลีดเดอร์ เหยื่อปลั๊ก กบยาง สปูน',
+      how: ['เลือกเหยื่อตามชั้นน้ำ ผิวน้ำใช้กบยางหรือปลั๊กลอย ชั้นกลางใช้ปลั๊กดำและสปูน', 'ตีเหยื่อใกล้โครงสร้าง เช่น แนวหญ้า ไม้จม ร่มเงา', 'ลองกรอเร็ว กรอช้า หยุดสลับ แล้วจำจังหวะที่ปลากินไว้'],
+      tip: 'ปลานักล่าตามน้ำมักกินตอนเช้าและเย็น ลองเปลี่ยนเหยื่อทุก 15 นาทีถ้ายังไม่มีสัมผัส' },
+    { id: 'jig', name: 'น้ำเค็ม (Jigging, Popping)', fish: 'ปลานักล่าทะเล เช่น กระพงแดง อินทรี ปลาเก๋า ตามแนวหินและปะการัง',
+      gear: 'คันและรอกที่รองรับสาย PE หนักกว่าน้ำจืด ช็อคลีดเดอร์ฟลูออโรคาร์บอน เหยื่อจิ๊ก เหยื่อป็อปเปอร์',
+      how: ['Jigging: ปล่อยเหยื่อจิ๊กลงถึงก้น แล้วกระตุกคันขึ้นพร้อมกรอสายให้เหยื่อกระโดด', 'Popping: ตีป็อปเปอร์เหนือแนวหิน กระตุกให้เหยื่อพ่นน้ำและเสียงดึงดูดปลา', 'ระวังไกด์คันและรอกโดนน้ำเค็ม ล้างด้วยน้ำจืดหลังใช้'],
+      tip: 'ตรวจคลื่นลมและกระแสน้ำก่อนออกทะเล และสวมเสื้อชูชีพทุกครั้งที่ตกบนเรือ' },
+    { id: 'surf', name: 'ตกปลาชายฝั่ง (Surf และ Rock)', fish: 'ปลาที่เข้าหากินตามชายหาดและแนวโขดหินในช่วงน้ำขึ้น',
+      gear: 'คันยาวสำหรับตีไกล รอกสปินนิ่งขนาดใหญ่ ตะกั่วที่จับพื้นทราย ตะขอสำหรับเหยื่อสด',
+      how: ['ดูตารางน้ำขึ้น-น้ำลง เลือกตกช่วงน้ำเริ่มขึ้นและน้ำนิ่ง', 'ตีเหยื่อข้ามแนวคลื่นไปยังร่องน้ำ', 'ตกบนโขดหิน ให้สวมรองเท้ากันลื่น ดูทิศคลื่นตลอดเวลา และไม่ไปตกคนเดียว'],
+      tip: 'ความปลอดภัยมาก่อนปลา ถ้าคลื่นแรงหรือหินเปียกลื่นให้ยกเลิกทริป' },
+    { id: 'fly', name: 'ตกปลาแบบ Fly Fishing', fish: 'ปลาที่ขึ้นกินแมลงและเหยื่อเล็กใกล้ผิวน้ำ ทั้งน้ำจืดและน้ำเค็ม',
+      gear: 'คันและรอกเฉพาะ Fly สายหนา (Fly Line) สายลีดเดอร์ปลายเรียว เหยื่อขนนก (Fly) ผูกเลียนแมลงหรือปลาเล็ก',
+      how: ['ใช้น้ำหนักของสาย Fly Line เหวี่ยง ไม่ใช่น้ำหนักเหยื่อ', 'ฝึกท่าแคสต์ (Cast) ให้สายคลี่ตรงก่อนเหยื่อวางผิวน้ำ', 'ปล่อยเหยื่อลอยตามน้ำ หรือกระตุกสายสั้นๆ ให้เหมือนเหยื่อมีชีวิต'],
+      tip: 'เหมาะกับคนชอบฝึกฝีมือ เริ่มจากฝึกแคสต์ในที่โล่งก่อนลงน้ำจริง' }
+  ];
+  var tabs = document.getElementById('techTabs'), panel = document.getElementById('techPanel');
+  function showTech(id) {
+    var t = tech.filter(function (x) { return x.id === id; })[0];
+    Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute('aria-selected', b.dataset.id === id ? 'true' : 'false'); });
+    panel.innerHTML =
+      '<div><h3>' + t.name + '</h3><ol class="steps" style="margin-top:.8rem">' + t.how.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>' +
+      '<p class="vid" style="margin-top:1rem">วิดีโอสอนทีละขั้น: ใส่ลิงก์คลิปของคุณที่นี่</p></div>' +
+      '<div><dl class="kv"><dt>ปลาเป้าหมาย</dt><dd>' + t.fish + '</dd><dt>อุปกรณ์</dt><dd>' + t.gear + '</dd><dt>เคล็ดลับ</dt><dd>' + t.tip + '</dd></dl></div>';
+  }
+  tech.forEach(function (t, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tab'; b.setAttribute('role', 'tab'); b.dataset.id = t.id; b.textContent = t.name;
+    b.addEventListener('click', function () { showTech(t.id); });
+    tabs.appendChild(b);
+  });
+  showTech('bottom');
+
+  /* fish illustrations (drawn, not photos) */
+  var art = [
+    { h: 17, body: '#55603F', belly: '#B9BA8C', fin: '#46502F', tail: 'round', dorsal: 'long', pat: 'blotch', pc: '#2B3220', eye: '#D8A31A' },
+    { h: 19, body: '#3E3A2C', belly: '#D9A15A', fin: '#2E2B20', tail: 'round', dorsal: 'long', pat: 'stripes', pc: '#E3873A', eye: '#E8B22A' },
+    { h: 31, body: '#7E9291', belly: '#DDE4E3', fin: '#667A79', tail: 'round', dorsal: 'two', pat: 'none', pc: '#000', eye: '#E6C75A', er: 6 },
+    { h: 24, body: '#7F8B94', belly: '#E6EAEC', fin: '#6A7680', tail: 'fork', dorsal: 'tall', pat: 'none', pc: '#000', eye: '#222', er: 3.5, whisk: true },
+    { h: 32, body: '#76806A', belly: '#C9CFB2', fin: '#5D6652', tail: 'round', dorsal: 'long', pat: 'bars', pc: '#3A4232', eye: '#C84A2A' },
+    { h: 29, body: '#C5402F', belly: '#EBB0A0', fin: '#A83222', tail: 'fork', dorsal: 'long', pat: 'none', pc: '#000', eye: '#F0C23A' },
+    { h: 17, body: '#5E87A3', belly: '#D7E3EA', fin: '#4B6F88', tail: 'fork', dorsal: 'one', pat: 'spots', pc: '#1F3646', eye: '#222', wide: true },
+    { h: 19, body: '#9FB0B4', belly: '#EDF1F2', fin: '#85979C', tail: 'fork', dorsal: 'one', pat: 'lines', pc: '#5F7378', eye: '#222' },
+    { h: 28, body: '#8E9AA0', belly: '#E8ECEE', fin: '#76828A', tail: 'fork', dorsal: 'tall', pat: 'none', pc: '#000', eye: '#222', er: 3 },
+    { h: 36, body: '#8F8B6E', belly: '#D8D3B0', fin: '#7A7557', tail: 'fork', dorsal: 'one', pat: 'none', pc: '#000', eye: '#C9A227', er: 5 },
+    { h: 24, body: '#6E7E86', belly: '#DCE3E6', fin: '#59676E', tail: 'fork', dorsal: 'tall', pat: 'none', pc: '#000', eye: '#222', er: 3.5, whisk: true },
+    { h: 30, body: '#7B7F70', belly: '#B7BAA6', fin: '#666A5C', tail: 'round', dorsal: 'one', pat: 'spots', pc: '#3E4237', eye: '#222', anal: true },
+    { h: 24, body: '#B9A25A', belly: '#EFE6C2', fin: '#B8512F', tail: 'fork', dorsal: 'one', pat: 'lines', pc: '#8A7737', eye: '#222' },
+    { h: 30, body: '#8A6B4F', belly: '#C9B08F', fin: '#6E533B', tail: 'round', dorsal: 'long', pat: 'spots', pc: '#4A3524', eye: '#E0B84A' },
+    { h: 22, body: '#3F6A8C', belly: '#DDE6EC', fin: '#2F536F', tail: 'fork', dorsal: 'two', pat: 'lines', pc: '#1D3246', eye: '#222', wide: true },
+    { h: 27, body: '#7FA3B5', belly: '#E4EEF2', fin: '#5F8397', tail: 'fork', dorsal: 'two', pat: 'spots', pc: '#35566B', eye: '#222' },
+    { h: 13, body: '#8FA3AB', belly: '#E9EEF0', fin: '#74888F', tail: 'fork', dorsal: 'one', pat: 'bars', pc: '#4B5F66', eye: '#222', er: 3.5 },
+    { h: 22, body: '#3A5F8A', belly: '#CFD9E3', fin: '#2D4A6C', tail: 'fork', dorsal: 'sail', pat: 'none', pc: '#000', eye: '#111', wide: true, bill: true },
+    { h: 22, body: '#6D7A5E', belly: '#BFC3A0', fin: '#5A6650', tail: 'round', dorsal: 'one', pat: 'blotch', pc: '#B5432F', eye: '#222', ds: 44 },
+    { h: 15, body: '#5F6B3F', belly: '#CFC9A0', fin: '#4C562F', tail: 'round', dorsal: 'one', pat: 'spots', pc: '#2E3520', eye: '#D6B23B', ds: 44 }
+  ];
+  function fishSVG(a, id) {
+    var h = a.h, c = 62, top = c - h, bot = c + h, o = '';
+    var body = 'M22 ' + c + ' C 40 ' + (c - h * 1.15) + ', 110 ' + top + ', 188 ' + (c - h * .28) + ' L188 ' + (c + h * .28) + ' C 110 ' + bot + ', 40 ' + (c + h * 1.15) + ', 22 ' + c + ' Z';
+    var fin = 'fill="' + a.fin + '"';
+    if (a.tail === 'fork') { var th = h * (a.wide ? 1.7 : 1.15); o += '<path ' + fin + ' d="M184 ' + c + ' L234 ' + (c - th) + ' Q 218 ' + c + ' 234 ' + (c + th) + ' Z"/>'; }
+    else o += '<path ' + fin + ' d="M184 ' + (c - h * .28) + ' C 214 ' + (c - h * .8) + ', 238 ' + (c - h * .5) + ', 238 ' + c + ' C 238 ' + (c + h * .5) + ', 214 ' + (c + h * .8) + ', 184 ' + (c + h * .28) + ' Z"/>';
+    var dr = { long: [[55, 182, .5]], two: [[68, 122, .6], [128, 172, .38]], tall: [[88, 114, 1]], one: [[96, 134, .75]], sail: [[70, 176, 1.7]] }[a.dorsal], ds = a.ds || 0;
+    dr.forEach(function (d) { o += '<path ' + fin + ' d="M' + (d[0] + ds) + ' ' + (top + h * .05) + ' Q ' + ((d[0] + d[1]) / 2 + ds) + ' ' + (top - h * d[2] * 1.1) + ' ' + (d[1] + ds) + ' ' + (top + h * .12) + ' Z"/>'; });
+    if (a.anal) o += '<path ' + fin + ' d="M70 ' + (bot - h * .1) + ' Q 125 ' + (bot + h * .7) + ' 184 ' + (c + h * .3) + ' Z"/>';
+    if (a.bill) o += '<path d="M26 ' + (c - 2) + ' L2 ' + c + ' L26 ' + (c + 2) + ' Z" fill="' + a.fin + '"/>';
+    o += '<path ' + fin + ' d="M128 ' + (bot - 2) + ' Q 140 ' + (bot + h * .55) + ' 158 ' + (bot - h * .15) + ' Z"/>';
+    o += '<path ' + fin + ' d="M70 ' + (bot - h * .35) + ' Q 76 ' + (bot + h * .35) + ' 92 ' + (bot - h * .1) + ' Z"/>';
+    if (a.whisk) o += '<path d="M24 66 q-9 6 -5 15 M28 68 q-5 9 1 16 M26 59 q-10 -3 -12 -10" fill="none" stroke="' + a.fin + '" stroke-width="2" stroke-linecap="round"/>';
+    o += '<clipPath id="cp' + id + '"><path d="' + body + '"/></clipPath>';
+    o += '<path d="' + body + '" fill="' + a.body + '"/><g clip-path="url(#cp' + id + ')">';
+    o += '<rect x="0" y="' + (c + h * .18) + '" width="240" height="' + h + '" fill="' + a.belly + '"/>';
+    var i, p = a.pc;
+    if (a.pat === 'blotch') for (i = 0; i < 6; i++) o += '<ellipse cx="' + (72 + i * 20) + '" cy="' + (c - h * .15 + (i % 2) * 5) + '" rx="8" ry="' + (h * .3) + '" fill="' + p + '" opacity=".6"/>';
+    if (a.pat === 'stripes') { o += '<rect x="30" y="' + (c - h * .3) + '" width="160" height="4" fill="' + p + '"/><rect x="30" y="' + (c + h * .05) + '" width="160" height="4" fill="' + p + '"/>'; }
+    if (a.pat === 'bars') for (i = 0; i < 6; i++) o += '<rect x="' + (74 + i * 17) + '" y="0" width="7" height="120" fill="' + p + '" opacity=".45"/>';
+    if (a.pat === 'spots') for (i = 0; i < 6; i++) o += '<circle cx="' + (84 + i * 16) + '" cy="' + (c - h * .28) + '" r="2.6" fill="' + p + '"/><circle cx="' + (92 + i * 16) + '" cy="' + (c + h * .02) + '" r="2.6" fill="' + p + '"/>';
+    if (a.pat === 'lines') for (i = 0; i < 4; i++) o += '<rect x="30" y="' + (c - h * .45 + i * h * .28) + '" width="160" height="1.6" fill="' + p + '" opacity=".7"/>';
+    o += '</g>';
+    o += '<path d="M64 ' + (c - h * .6) + ' Q 56 ' + c + ' 64 ' + (c + h * .6) + '" fill="none" stroke="#000" opacity=".3" stroke-width="1.6"/>';
+    o += '<path d="M22 ' + c + ' L35 ' + (c + 3) + '" stroke="#000" opacity=".5" stroke-width="1.6" stroke-linecap="round"/>';
+    var er = a.er || 4.5;
+    o += '<circle cx="45" cy="' + (c - h * .22) + '" r="' + er + '" fill="' + a.eye + '"/><circle cx="45" cy="' + (c - h * .22) + '" r="' + (er * .5) + '" fill="#111"/>';
+    return '<svg viewBox="0 0 250 124" role="img" aria-label="ภาพประกอบปลา" xmlns="http://www.w3.org/2000/svg">' + o + '</svg>';
+  }
+
+  /* fish guide */
+  var fish = [
+    { n: 'ปลาช่อน', s: 'Channa striata', w: 'น้ำจืด', h: 'หนอง บึง คลอง นาข้าว ที่น้ำนิ่งมีหญ้ารก', f: 'ปลาเล็ก กบ เขียด', l: 'กบยาง ปลั๊กผิวน้ำ' },
+    { n: 'ปลาชะโด', s: 'Channa micropeltes', w: 'น้ำจืด', h: 'อ่างเก็บน้ำ แม่น้ำ มักซุ่มตามไม้จมและร่มเงา', f: 'ปลาเล็ก กบ', l: 'ปลั๊ก กบยาง สปูนใหญ่' },
+    { n: 'ปลากะพงขาว', s: 'Lates calcarifer', w: 'กร่อย', h: 'ปากแม่น้ำ ป่าชายเลน บ่อกะพง รับอิทธิพลน้ำขึ้นน้ำลง', f: 'ปลาเล็ก กุ้ง', l: 'ปลั๊ก ซอฟต์เบท เหยื่อสด' },
+    { n: 'ปลาสวาย', s: 'Pangasius', w: 'น้ำจืด', h: 'แม่น้ำสายใหญ่ บ่อตกปลาเชิงพาณิชย์', f: 'อาหารหน้าดิน เหยื่อสด', l: 'เหยื่อสดตกหน้าดิน' },
+    { n: 'ปลานิล', s: 'Oreochromis niloticus', w: 'น้ำจืด', h: 'บ่อ แหล่งน้ำนิ่ง และแม่น้ำทั่วประเทศ', f: 'แพลงก์ตอน พืชน้ำ เหยื่อสดขนาดเล็ก', l: 'ไส้เดือน เหยื่อปั้น' },
+    { n: 'ปลากะพงแดง', s: 'Lutjanus', w: 'น้ำเค็ม', h: 'แนวหิน ปะการัง ซากเรือจม', f: 'ปลาเล็ก กุ้ง หมึก', l: 'เหยื่อสด จิ๊ก ซอฟต์เบท' },
+    { n: 'ปลาอินทรี', s: 'Scomberomorus', w: 'น้ำเค็ม', h: 'ทะเลเปิด เหนือแนวหิน ว่ายเป็นฝูง', f: 'ปลาเล็กที่ว่ายเป็นฝูง', l: 'สปูน จิ๊ก เหยื่อกรอเร็ว' },
+    { n: 'ปลากระบอก', s: 'Mugilidae', w: 'กร่อย', h: 'ปากแม่น้ำ ชายฝั่ง คลองที่น้ำขึ้นถึง', f: 'สาหร่าย ตะไคร่น้ำ อินทรียวัตถุ', l: 'เหยื่อปั้น แป้ง' },
+    { n: 'ปลาบึก', s: 'Pangasianodon gigas', w: 'น้ำจืด', h: 'แม่น้ำโขง และบ่อตกปลาเชิงพาณิชย์ที่เลี้ยงไว้ ปลาหายากและใกล้สูญพันธุ์ ควรปล่อยคืนทุกตัว', f: 'ตัวเต็มวัยกินพืชน้ำและสาหร่ายเป็นหลัก', l: 'ในบ่อให้ใช้เหยื่อตามกติกาของบ่อ' },
+    { n: 'ปลากะโห้', s: 'Catlocarpio siamensis', w: 'น้ำจืด', h: 'แม่น้ำสายใหญ่ และบ่อเหมาที่เลี้ยงไว้ ปลาตะเพียนขนาดใหญ่ ควรปล่อยคืน', f: 'แพลงก์ตอน ผลไม้ที่ร่วงลงน้ำ', l: 'เหยื่อปั้น ตามกติกาของบ่อ' },
+    { n: 'ปลาเทพา', s: 'Pangasius sanitwongsei', w: 'น้ำจืด', h: 'แม่น้ำสายใหญ่ และบ่อตกปลาเชิงพาณิชย์ เป็นปลาหนังขนาดใหญ่', f: 'ปลาเล็กและสัตว์น้ำ', l: 'เหยื่อสด ตกหน้าดิน' },
+    { n: 'ปลากราย', s: 'Chitala', w: 'น้ำจืด', h: 'แม่น้ำ หนอง บึง อ่างเก็บน้ำ มักซุ่มตามกอไม้ใต้น้ำ', f: 'ปลาเล็ก แมลงน้ำ', l: 'เหยื่อสด ปลั๊กขนาดเล็ก' },
+    { n: 'ปลาพลวง', s: 'Mahseer (Tor)', w: 'น้ำจืด', h: 'ลำธารน้ำใส ลำน้ำในป่า และอ่างเก็บน้ำในอุทยาน', f: 'ผลไม้ป่า สัตว์น้ำขนาดเล็ก', l: 'เหยื่อสด เหยื่อปลอมขนาดเล็ก' },
+    { n: 'ปลาอะราไพม่า', s: 'Arapaima gigas', w: 'น้ำจืด', h: 'ปลาต่างถิ่นที่เลี้ยงไว้ในบ่อตกปลาเชิงพาณิชย์บางแห่ง', f: 'ปลาและสัตว์น้ำ', l: 'ตามกติกาของบ่อ ปล่อยคืนเสมอ' },
+    { n: 'ปลาการ์', s: 'Alligator gar', w: 'น้ำจืด', h: 'ปลาต่างถิ่นที่เลี้ยงไว้ในบ่อตกปลาเชิงพาณิชย์บางแห่ง', f: 'ปลาเป็นอาหารหลัก', l: 'เหยื่อสดปลา ตามกติกาของบ่อ' },
+    { n: 'ปลาเก๋า', s: 'Epinephelinae', w: 'น้ำเค็ม', h: 'แนวหิน ปะการัง ซากเรือจม', f: 'ปลา กุ้ง ปู', l: 'เหยื่อสด จิ๊ก ซอฟต์เบท' },
+    { n: 'ปลาโอ', s: 'Skipjack / Bonito', w: 'น้ำเค็ม', h: 'ทะเลเปิด ว่ายเป็นฝูง ล่าปลาเล็กใกล้ผิวน้ำ', f: 'ปลาเล็ก หมึก', l: 'สปูน จิ๊ก กรอเร็ว' },
+    { n: 'ปลาหางแข็ง', s: 'Trevally / Jacks', w: 'น้ำเค็ม', h: 'แนวหิน เกาะ และปะการัง', f: 'ปลาเล็ก กุ้ง', l: 'ป็อปเปอร์ สปูน จิ๊ก' },
+    { n: 'ปลาสาก', s: 'Barracuda', w: 'น้ำเค็ม', h: 'ใกล้แนวหิน เกาะ และผิวน้ำใส', f: 'ปลาเล็ก', l: 'เหยื่อปลอมเงา ใช้สายช็อคแข็งแรงกันฟันคม' },
+    { n: 'ปลากระโทงร่ม', s: 'Sailfish', w: 'น้ำเค็ม', h: 'ทะเลนอกชายฝั่ง ต้องออกเรือ มีใบหลังสูงเป็นเอกลักษณ์', f: 'ปลาเล็กที่ว่ายเป็นฝูง', l: 'เหยื่อสดลากผิวน้ำ ตามการแนะนำของเรือประมง' }
+  ];
+  var cats = ['ทั้งหมด', 'สะสมแล้ว', 'น้ำจืด', 'กร่อย', 'น้ำเค็ม'], chips = document.getElementById('fishChips'), grid = document.getElementById('fishGrid');
+  var book = {}, cards = [], curCat = 'ทั้งหมด', bookDb = null, bookUid = null, bookNote = document.getElementById('bookNote');
+  function shrink(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var m = 720, k = Math.min(1, m / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        var q = 0.8, d = c.toDataURL('image/jpeg', q);
+        while (d.length > 190000 && q > 0.3) { q -= 0.1; d = c.toDataURL('image/jpeg', q); }
+        d.length > 230000 ? reject(new Error('big')) : resolve(d);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); reject(new Error('bad')); };
+      im.src = url;
+    });
+  }
+  function applyFilter() {
+    cards.forEach(function (c) { c.el.hidden = !(curCat === 'ทั้งหมด' || (curCat === 'สะสมแล้ว' ? !!book[c.idx] : c.f.w === curCat)); });
+  }
+  function progress() {
+    var n = Object.keys(book).filter(function (k) { return book[k]; }).length;
+    document.getElementById('bookCount').textContent = n + ' / ' + fish.length;
+    document.getElementById('bookBar').style.width = (n / fish.length * 100).toFixed(1) + '%';
+  }
+  function say(t) { bookNote.textContent = t; }
+  function persist(idx, rec) {
+    if (!bookDb || !bookUid) { say('บันทึกไว้ชั่วคราวในหน้านี้ ล็อกอินเพื่อให้สมุดอยู่ถาวร และรูปจะหายเมื่อรีเฟรช'); return; }
+    var ref = bookDb.doc('data/users/' + bookUid + '/fish_' + idx);
+    (rec ? ref.set(rec) : ref.delete()).then(function () { say('บันทึกลงสมุดของคุณแล้ว'); }, function (e) {
+      say(e && e.code === 'invalid_argument' ? 'บัญชีนี้ยังไม่มีสิทธิ์บันทึกสมุด ขอสิทธิ์ผู้ร่วมใช้จากเจ้าของหน้า รูปแสดงชั่วคราวเท่านั้น' : 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง');
+    });
+  }
+  function draw(c) {
+    var rec = book[c.idx], fig = c.fig;
+    fig.textContent = '';
+    if (rec && rec.img) {
+      var im = document.createElement('img'); im.className = 'photo'; im.alt = 'รูปปลา' + c.f.n.replace('ปลา', '') + 'ที่ตกได้'; im.src = rec.img; fig.appendChild(im);
+      var st = document.createElement('span'); st.className = 'stamp'; st.textContent = 'สะสมแล้ว'; fig.appendChild(st);
+    } else {
+      var g = document.createElement('div'); g.className = 'ghost'; g.innerHTML = fishSVG(art[c.idx], 'g' + c.idx); fig.appendChild(g);
+      var em = document.createElement('span'); em.className = 'empty'; em.textContent = 'ยังไม่ได้สะสม'; fig.appendChild(em);
+    }
+    var has = !!(rec && rec.img);
+    c.btnLabel.firstChild.nodeValue = has ? 'เปลี่ยนรูป' : 'โหลดรูปปลาที่ตกได้';
+    c.btnDel.hidden = !has; c.placeBox.hidden = !has;
+    if (has && document.activeElement !== c.place) c.place.value = rec.place || '';
+    c.el.dataset.got = has ? '1' : '';
+  }
+  fish.forEach(function (f, idx) {
+    var el = document.createElement('article');
+    el.className = 'panel fish'; el.dataset.w = f.w;
+    var fig = document.createElement('figure'); fig.className = 'fig'; fig.style.marginTop = '-1.25rem';
+    var head = document.createElement('div'); head.innerHTML = '<span class="tag">' + f.w + '</span><h3 style="margin-top:.5rem">' + f.n + '<span>' + f.s + '</span></h3>';
+    var acts = document.createElement('div'); acts.className = 'acts';
+    var lab = document.createElement('label'); lab.className = 'btn solid'; lab.appendChild(document.createTextNode('โหลดรูปปลาที่ตกได้'));
+    var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.id = 'bookFile' + idx; lab.appendChild(inp);
+    var del = document.createElement('button'); del.type = 'button'; del.className = 'btn line'; del.textContent = 'ลบรูป'; del.hidden = true;
+    acts.appendChild(lab); acts.appendChild(del);
+    var pb = document.createElement('div'); pb.hidden = true; pb.className = 'field';
+    var pl = document.createElement('label'); pl.className = 'label'; pl.htmlFor = 'bookPlace' + idx; pl.textContent = 'จับได้ที่';
+    var place = document.createElement('input'); place.className = 'place'; place.id = 'bookPlace' + idx; place.type = 'text'; place.maxLength = 80; place.placeholder = 'เช่น บึงสำราญ';
+    pb.appendChild(pl); pb.appendChild(place);
+    var info = document.createElement('dl'); info.className = 'kv';
+    info.innerHTML = '<dt>ถิ่นที่อยู่</dt><dd>' + f.h + '</dd><dt>อาหาร</dt><dd>' + f.f + '</dd><dt>เหยื่อ</dt><dd>' + f.l + '</dd>';
+    el.appendChild(fig); el.appendChild(head); el.appendChild(acts); el.appendChild(pb); el.appendChild(info);
+    var c = { el: el, f: f, idx: idx, fig: fig, btnLabel: lab, btnDel: del, placeBox: pb, place: place };
+    cards.push(c); grid.appendChild(el); draw(c);
+    inp.addEventListener('change', function () {
+      var file = inp.files && inp.files[0]; if (!file) return;
+      say('กำลังย่อรูป');
+      shrink(file).then(function (d) {
+        book[idx] = { img: d, at: Date.now(), place: (book[idx] && book[idx].place) || '' };
+        draw(c); progress(); applyFilter(); persist(idx, book[idx]);
+      }, function (e) { say(e && e.message === 'big' ? 'รูปใหญ่เกินไป ลองรูปอื่นหรือครอปรูปก่อน' : 'เปิดไฟล์นี้ไม่ได้ เลือกไฟล์รูปภาพ'); });
+      inp.value = '';
+    });
+    del.addEventListener('click', function () { delete book[idx]; draw(c); progress(); applyFilter(); persist(idx, null); });
+    place.addEventListener('change', function () { if (!book[idx]) return; book[idx] = Object.assign({}, book[idx], { place: place.value.trim() }); persist(idx, book[idx]); });
+  });
+  progress();
+  cats.forEach(function (cn, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tab'; b.textContent = cn; b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      Array.prototype.forEach.call(chips.children, function (x) { var on = x === b; x.setAttribute('aria-selected', on); x.setAttribute('aria-pressed', on); });
+      curCat = cn; applyFilter();
+    });
+    chips.appendChild(b);
+  });
+  if (window.claude && window.claude.use) {
+    Promise.all([window.claude.use('db'), window.claude.use('user')]).then(function (r) {
+      if (!r[0] || !r[1]) { say('ยังไม่ได้ล็อกอิน รูปที่โหลดจะอยู่ชั่วคราวในหน้านี้'); return; }
+      r[1].id().then(function (uid) {
+        if (!uid) { say('ยังไม่ได้ล็อกอิน รูปที่โหลดจะอยู่ชั่วคราวในหน้านี้'); return; }
+        bookDb = r[0]; bookUid = uid;
+        var last = {};
+        bookDb.collection('data/users/' + uid).onSnapshot(function (snap) {
+          snap.docs.forEach(function (d) {
+            var m = /^fish_(\d+)$/.exec(d.id); if (!m || !d.exists) return;
+            var i = Number(m[1]), data = d.data(), key = JSON.stringify(data);
+            if (last[i] === key) return; last[i] = key; book[i] = data; if (cards[i]) draw(cards[i]);
+          });
+          Object.keys(book).forEach(function (k) {
+            if (!snap.docs.some(function (d) { return d.exists && d.id === 'fish_' + k; }) && last[k] !== undefined) { delete book[k]; delete last[k]; if (cards[k]) draw(cards[k]); }
+          });
+          progress(); applyFilter();
+        }, function () { say('โหลดสมุดไม่สำเร็จ'); });
+      });
+    });
+  }
+
+  /* popular spots */
+  var spots = [
+    { n: 'บึงสำราญ', t: 'บ่อตกปลา', a: 'ใกล้กรุงเทพฯ แถบฉะเชิงเทรา', f: 'ปลาบึก ปลากะโห้ ปลาเทพา ปลากะพง', k: 'บ่อตกปลาเชิงพาณิชย์ที่ถูกพูดถึงมากที่สุดแห่งหนึ่ง' },
+    { n: 'บุญมาร์ พอนด์ส และ Pilot 111', t: 'บ่อตกปลา', a: 'ฉะเชิงเทรา', f: 'ปลากะพง และปลากลุ่มช่อน', k: 'เน้นตีเหยื่อปลอมและ Fly Fishing' },
+    { n: 'IT Lake Monsters', t: 'บ่อตกปลา', a: 'ราชบุรี', f: 'ปลาต่างถิ่นจากแอมะซอน', k: 'บ่อเน้นปลาตัวใหญ่ ปล่อยคืนเข้มงวด' },
+    { n: 'Jurassic Mountain Resort', t: 'บ่อตกปลา', a: 'ชะอำ เพชรบุรี', f: 'ปลาตะเพียนยักษ์ ปลาการ์ ปลาเรดเทลแคทฟิช', k: 'มีแพ็กเกจตกปลาตัวใหญ่' },
+    { n: 'Gillhams Fishing Resort', t: 'บ่อตกปลา', a: 'กระบี่', f: 'ปลากว่า 40 ชนิดในทะเลสาบเดียว', k: 'จุดตกปลาตัวใหญ่ยอดนิยมของภาคใต้' },
+    { n: 'Top Cats Fishing Resort', t: 'บ่อตกปลา', a: 'เกาะสมุย สุราษฎร์ธานี', f: 'ปลาตะเพียนยักษ์ ปลาอะราไพม่า ปลาเรดเทล', k: 'ทะเลสาบที่คนสร้าง มีปลากว่า 30 ชนิด' },
+    { n: 'Chalong Fishing Park', t: 'บ่อตกปลา', a: 'ภูเก็ต', f: 'ปลาเลี้ยงในบ่อ', k: 'เหมาะกับครอบครัวและมือใหม่' },
+    { n: 'ทะเลสาบเชี่ยวหลาน อุทยานแห่งชาติเขาสก', t: 'อ่างเก็บน้ำและแม่น้ำ', a: 'ห่างภูเก็ตราว 2 ชั่วโมง', f: 'ปลากลุ่มบาร์บ ปลาพลวง ปลากลุ่มเพิร์ช ปลาหนัง', k: 'อยู่ในอุทยานแห่งชาติ ตรวจเงื่อนไขกับอุทยานก่อนไป' },
+    { n: 'อ่างเก็บน้ำภูมิพล สิริกิติ์ และลำปาว', t: 'อ่างเก็บน้ำและแม่น้ำ', a: 'ภาคเหนือและอีสาน', f: 'ปลาพลวง ปลากลุ่มช่อน ปลากราย ปลาหนังพื้นเมือง', k: 'แหล่งน้ำธรรมชาติขนาดใหญ่ ตรวจกฎพื้นที่ก่อนตก' },
+    { n: 'แม่น้ำโขงและแม่น้ำสาละวิน', t: 'อ่างเก็บน้ำและแม่น้ำ', a: 'ชายแดนภาคเหนือ ตะวันตก และอีสาน', f: 'ปลาพลวง ปลากลุ่มช่อน ปลากราย ปลาหนังพื้นเมือง', k: 'สายน้ำธรรมชาติ ทริปมักต้องมีไกด์ท้องถิ่น' },
+    { n: 'หมู่เกาะราชา', t: 'ทะเล', a: 'ห่างภูเก็ตราว 18 กิโลเมตร', f: 'ปลากระโทงร่ม ปลาวาฮู ปลาโอ ปลาสาก', k: 'จุดออกเรือตกปลาทะเลลึกยอดนิยมฝั่งอันดามัน' },
+    { n: 'เกาะรอบพัทยา', t: 'ทะเล', a: 'เกาะไผ่ เกาะคราม เกาะแสมสาร ชลบุรี', f: 'ปลาทูน่า ปลากะพงแดง ปลาหางแข็ง ปลาสาก', k: 'ตุลาคมถึงมีนาคมปลอดมรสุม เรือเช่าออกจากพัทยา' },
+    { n: 'น่านน้ำเกาะสมุย', t: 'ทะเล', a: 'อ่าวไทย', f: 'ปลาทะเลหลายชนิด', k: 'แหล่งออกเรือยอดนิยมของอ่าวไทย' }
+  ];
+  var PROV = [["กรุงเทพมหานคร",13.75,100.50],["กระบี่",8.09,98.91],["กาญจนบุรี",14.02,99.53],["กาฬสินธุ์",16.43,103.51],["กำแพงเพชร",16.48,99.52],["ขอนแก่น",16.44,102.83],["จันทบุรี",12.61,102.10],["ฉะเชิงเทรา",13.69,101.07],["ชลบุรี",13.36,100.98],["ชัยนาท",15.19,100.13],["ชัยภูมิ",15.81,102.03],["ชุมพร",10.49,99.18],["เชียงราย",19.91,99.83],["เชียงใหม่",18.79,98.99],["ตรัง",7.56,99.61],["ตราด",12.24,102.52],["ตาก",16.88,99.13],["นครนายก",14.21,101.21],["นครปฐม",13.82,100.06],["นครพนม",17.41,104.78],["นครราชสีมา",14.97,102.10],["นครศรีธรรมราช",8.43,99.96],["นครสวรรค์",15.70,100.14],["นนทบุรี",13.86,100.51],["นราธิวาส",6.43,101.82],["น่าน",18.78,100.77],["บึงกาฬ",18.36,103.65],["บุรีรัมย์",14.99,103.10],["ปทุมธานี",14.02,100.53],["ประจวบคีรีขันธ์",11.81,99.80],["ปราจีนบุรี",14.05,101.37],["ปัตตานี",6.87,101.25],["พระนครศรีอยุธยา",14.35,100.57],["พังงา",8.45,98.53],["พัทลุง",7.62,100.08],["พิจิตร",16.44,100.35],["พิษณุโลก",16.82,100.26],["เพชรบุรี",13.11,99.94],["เพชรบูรณ์",16.42,101.16],["แพร่",18.14,100.14],["พะเยา",19.17,99.90],["ภูเก็ต",7.88,98.39],["มหาสารคาม",16.18,103.30],["มุกดาหาร",16.54,104.72],["แม่ฮ่องสอน",19.30,97.97],["ยโสธร",15.79,104.14],["ยะลา",6.54,101.28],["ร้อยเอ็ด",16.05,103.65],["ระนอง",9.96,98.64],["ระยอง",12.68,101.28],["ราชบุรี",13.53,99.82],["ลพบุรี",14.80,100.65],["ลำปาง",18.29,99.49],["ลำพูน",18.57,99.01],["เลย",17.49,101.73],["ศรีสะเกษ",15.12,104.32],["สกลนคร",17.16,104.15],["สงขลา",7.20,100.60],["สตูล",6.62,100.07],["สมุทรปราการ",13.60,100.60],["สมุทรสงคราม",13.41,100.00],["สมุทรสาคร",13.55,100.27],["สระแก้ว",13.82,102.07],["สระบุรี",14.53,100.91],["สิงห์บุรี",14.89,100.40],["สุโขทัย",17.01,99.82],["สุพรรณบุรี",14.47,100.12],["สุราษฎร์ธานี",9.14,99.33],["สุรินทร์",14.88,103.49],["หนองคาย",17.88,102.74],["หนองบัวลำภู",17.20,102.44],["อ่างทอง",14.59,100.45],["อำนาจเจริญ",15.86,104.63],["อุดรธานี",17.41,102.79],["อุตรดิตถ์",17.62,100.10],["อุทัยธานี",15.38,100.02],["อุบลราชธานี",15.24,104.85]];
+  var CUR_P = [['ฉะเชิงเทรา'], ['ฉะเชิงเทรา'], ['ราชบุรี'], ['เพชรบุรี'], ['กระบี่'], ['สุราษฎร์ธานี'], ['ภูเก็ต'], ['สุราษฎร์ธานี'], ['ตาก', 'อุตรดิตถ์', 'กาฬสินธุ์'], ['หนองคาย', 'แม่ฮ่องสอน'], ['ภูเก็ต'], ['ชลบุรี'], ['สุราษฎร์ธานี']];
+  spots.forEach(function (sp, i) { sp.p = CUR_P[i]; });
+  var EXTRA = [["กรุงเทพมหานคร","แม่น้ำเจ้าพระยา ช่วงกรุงเทพมหานคร","อ่างเก็บน้ำและแม่น้ำ",13.74,100.49,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["กระบี่","ทะเลกระบี่ อ่าวนางและเกาะรอบๆ","ทะเล",7.95,98.85,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["กาญจนบุรี","เขื่อนศรีนครินทร์","อ่างเก็บน้ำและแม่น้ำ",14.4,99.12,"เขื่อนและอ่างเก็บน้ำของหน่วยงานรัฐ อาจต้องขออนุญาตหรือมีช่วงห้ามจับสัตว์น้ำ สอบถามเจ้าหน้าที่ก่อนตก"],["กำแพงเพชร","แม่น้ำปิง ช่วงกำแพงเพชร","อ่างเก็บน้ำและแม่น้ำ",16.48,99.52,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["ขอนแก่น","เขื่อนอุบลรัตน์","อ่างเก็บน้ำและแม่น้ำ",16.77,102.62,"เขื่อนและอ่างเก็บน้ำของหน่วยงานรัฐ อาจต้องขออนุญาตหรือมีช่วงห้ามจับสัตว์น้ำ สอบถามเจ้าหน้าที่ก่อนตก"],["จันทบุรี","ชายฝั่งแหลมสิงห์ จันทบุรี","ทะเล",12.45,102.07,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["ฉะเชิงเทรา","แม่น้ำบางปะกง","อ่างเก็บน้ำและแม่น้ำ",13.6,100.95,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["ชลบุรี","อ่างเก็บน้ำบางพระ","อ่างเก็บน้ำและแม่น้ำ",13.38,101.1,"เขื่อนและอ่างเก็บน้ำของหน่วยงานรัฐ อาจต้องขออนุญาตหรือมีช่วงห้ามจับสัตว์น้ำ สอบถามเจ้าหน้าที่ก่อนตก"],["ชัยนาท","เขื่อนเจ้าพระยา","อ่างเก็บน้ำและแม่น้ำ",15.16,100.18,"เขื่อนและอ่างเก็บน้ำของหน่วยงานรัฐ อาจต้องขออนุญาตหรือมีช่วงห้ามจับสัตว์น้ำ สอบถามเจ้าหน้าที่ก่อนตก"],["ชัยภูมิ","เขื่อนจุฬาภรณ์","อ่างเก็บน้ำและแม่น้ำ",16.55,101.65,"เขื่อนและอ่างเก็บน้ำของหน่วยงานรัฐ อาจต้องขออนุญาตหรือมีช่วงห้ามจับสัตว์น้ำ สอบถามเจ้าหน้าที่ก่อนตก"],["ชุมพร","ทะเลชุมพร หมู่เกาะชุมพร","ทะเล",10.4,99.35,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["เชียงราย","แม่น้ำโขง ช่วงเชียงแสน","อ่างเก็บน้ำและแม่น้ำ",20.27,100.08,"แม่น้ำสายชายแดน ตรวจกฎพื้นที่ชายแดนและเอกสารที่ต้องใช้ก่อนไป"],["เชียงใหม่","เขื่อนแม่งัดสมบูรณ์ชล","อ่างเก็บน้ำและแม่น้ำ",19.13,99.05,"เขื่อนและอ่างเก็บน้ำของหน่วยงานรัฐ อาจต้องขออนุญาตหรือมีช่วงห้ามจับสัตว์น้ำ สอบถามเจ้าหน้าที่ก่อนตก"],["ตรัง","ทะเลตรัง เกาะรอบๆ","ทะเล",7.35,99.35,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["ตราด","ทะเลตราด เกาะช้างและเกาะรอบๆ","ทะเล",12.05,102.35,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["นครนายก","เขื่อนขุนด่านปราการชล","อ่างเก็บน้ำและแม่น้ำ",14.3,101.35,"เขื่อนและอ่างเก็บน้ำของหน่วยงานรัฐ อาจต้องขออนุญาตหรือมีช่วงห้ามจับสัตว์น้ำ สอบถามเจ้าหน้าที่ก่อนตก"],["นครปฐม","แม่น้ำท่าจีน ช่วงนครชัยศรี","อ่างเก็บน้ำและแม่น้ำ",13.8,100.2,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["นครพนม","แม่น้ำโขง ช่วงนครพนม","อ่างเก็บน้ำและแม่น้ำ",17.4,104.78,"แม่น้ำสายชายแดน ตรวจกฎพื้นที่ชายแดนก่อนไป"],["นครราชสีมา","เขื่อนลำตะคอง","อ่างเก็บน้ำและแม่น้ำ",14.85,101.55,"เขื่อนและอ่างเก็บน้ำของหน่วยงานรัฐ อาจต้องขออนุญาตหรือมีช่วงห้ามจับสัตว์น้ำ สอบถามเจ้าหน้าที่ก่อนตก"],["นครศรีธรรมราช","ชายฝั่งขนอมและสิชล","ทะเล",9.2,99.85,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["นครสวรรค์","แม่น้ำเจ้าพระยา ช่วงปากน้ำโพ","อ่างเก็บน้ำและแม่น้ำ",15.7,100.14,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["นนทบุรี","แม่น้ำเจ้าพระยา ช่วงปากเกร็ด","อ่างเก็บน้ำและแม่น้ำ",13.91,100.5,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["นราธิวาส","แม่น้ำสายบุรีและแม่น้ำโก-ลก","อ่างเก็บน้ำและแม่น้ำ",6.03,101.97,"แม่น้ำสายชายแดนทางใต้ ตรวจกฎพื้นที่และสถานการณ์ความปลอดภัยก่อนไป"],["น่าน","แม่น้ำน่าน ช่วงตัวเมือง","อ่างเก็บน้ำและแม่น้ำ",18.78,100.77,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["บึงกาฬ","แม่น้ำโขง ช่วงบึงกาฬ","อ่างเก็บน้ำและแม่น้ำ",18.36,103.65,"แม่น้ำสายชายแดน ตรวจกฎพื้นที่ชายแดนก่อนไป"],["ปทุมธานี","แม่น้ำเจ้าพระยา ช่วงปทุมธานี","อ่างเก็บน้ำและแม่น้ำ",14.02,100.53,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["ประจวบคีรีขันธ์","ชายฝั่งหัวหินและปราณบุรี","ทะเล",12.57,99.96,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["ปราจีนบุรี","แม่น้ำปราจีนบุรี","อ่างเก็บน้ำและแม่น้ำ",14.05,101.37,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["ปัตตานี","อ่าวปัตตานี","ทะเล",6.88,101.3,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["พระนครศรีอยุธยา","แม่น้ำป่าสัก ช่วงอยุธยา","อ่างเก็บน้ำและแม่น้ำ",14.37,100.62,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["พังงา","อ่าวพังงา","ทะเล",8.27,98.5,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["พัทลุง","ทะเลสาบสงขลา ฝั่งพัทลุง","อ่างเก็บน้ำและแม่น้ำ",7.55,100.25,"แหล่งน้ำนิ่งขนาดใหญ่ ตรวจกฎพื้นที่และกำหนดห้ามจับสัตว์น้ำก่อนไป"],["พิจิตร","แม่น้ำน่าน ช่วงพิจิตร","อ่างเก็บน้ำและแม่น้ำ",16.44,100.35,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["พิษณุโลก","แม่น้ำน่าน ช่วงพิษณุโลก","อ่างเก็บน้ำและแม่น้ำ",16.82,100.26,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["เพชรบุรี","เขื่อนแก่งกระจาน","อ่างเก็บน้ำและแม่น้ำ",12.9,99.62,"อยู่ในหรือใกล้พื้นที่อุทยานแห่งชาติ มีข้อกำหนดเฉพาะ ตรวจกับอุทยานก่อนไป"],["เพชรบูรณ์","แม่น้ำป่าสัก ช่วงเพชรบูรณ์","อ่างเก็บน้ำและแม่น้ำ",16.42,101.16,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["แพร่","แม่น้ำยม ช่วงแพร่","อ่างเก็บน้ำและแม่น้ำ",18.14,100.14,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["พะเยา","กว๊านพะเยา","อ่างเก็บน้ำและแม่น้ำ",19.17,99.9,"แหล่งน้ำนิ่งขนาดใหญ่ ตรวจกฎพื้นที่และกำหนดห้ามจับสัตว์น้ำก่อนไป"],["มหาสารคาม","แม่น้ำชี ช่วงมหาสารคาม","อ่างเก็บน้ำและแม่น้ำ",16.18,103.3,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["มุกดาหาร","แม่น้ำโขง ช่วงมุกดาหาร","อ่างเก็บน้ำและแม่น้ำ",16.54,104.72,"แม่น้ำสายชายแดน ตรวจกฎพื้นที่ชายแดนก่อนไป"],["แม่ฮ่องสอน","แม่น้ำปาย","อ่างเก็บน้ำและแม่น้ำ",19.36,98.44,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["ยะลา","เขื่อนบางลาง","อ่างเก็บน้ำและแม่น้ำ",6.5,101.15,"เขื่อนและอ่างเก็บน้ำของหน่วยงานรัฐ อาจต้องขออนุญาตหรือมีช่วงห้ามจับสัตว์น้ำ สอบถามเจ้าหน้าที่ก่อนตก"],["ร้อยเอ็ด","แม่น้ำชี ช่วงร้อยเอ็ด","อ่างเก็บน้ำและแม่น้ำ",16.05,103.65,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["ระนอง","ชายฝั่งระนอง","ทะเล",9.95,98.55,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["ระยอง","เกาะเสม็ดและชายฝั่งระยอง","ทะเล",12.53,101.45,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["ราชบุรี","แม่น้ำแม่กลอง ช่วงราชบุรี","อ่างเก็บน้ำและแม่น้ำ",13.53,99.82,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["ลพบุรี","เขื่อนป่าสักชลสิทธิ์","อ่างเก็บน้ำและแม่น้ำ",14.88,101.1,"เขื่อนและอ่างเก็บน้ำของหน่วยงานรัฐ อาจต้องขออนุญาตหรือมีช่วงห้ามจับสัตว์น้ำ สอบถามเจ้าหน้าที่ก่อนตก"],["ลำปาง","เขื่อนกิ่วลม","อ่างเก็บน้ำและแม่น้ำ",18.42,99.53,"เขื่อนและอ่างเก็บน้ำของหน่วยงานรัฐ อาจต้องขออนุญาตหรือมีช่วงห้ามจับสัตว์น้ำ สอบถามเจ้าหน้าที่ก่อนตก"],["เลย","แม่น้ำโขง ช่วงเชียงคาน","อ่างเก็บน้ำและแม่น้ำ",17.9,101.67,"แม่น้ำสายชายแดน ตรวจกฎพื้นที่ชายแดนก่อนไป"],["สกลนคร","หนองหาร","อ่างเก็บน้ำและแม่น้ำ",17.15,104.05,"แหล่งน้ำนิ่งขนาดใหญ่ ตรวจกฎพื้นที่และกำหนดห้ามจับสัตว์น้ำก่อนไป"],["สงขลา","ทะเลสาบสงขลา ตอนล่าง","อ่างเก็บน้ำและแม่น้ำ",7.2,100.55,"แหล่งน้ำนิ่งขนาดใหญ่ ตรวจกฎพื้นที่และกำหนดห้ามจับสัตว์น้ำก่อนไป"],["สตูล","ทะเลสตูล หมู่เกาะเภตรา","ทะเล",6.45,99.75,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["สมุทรปราการ","ปากแม่น้ำเจ้าพระยา","ทะเล",13.5,100.57,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["สมุทรสงคราม","ปากแม่น้ำแม่กลอง","ทะเล",13.37,100.0,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["สมุทรสาคร","ปากแม่น้ำท่าจีน","ทะเล",13.52,100.27,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["สระบุรี","แม่น้ำป่าสัก ช่วงสระบุรี","อ่างเก็บน้ำและแม่น้ำ",14.53,100.91,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["สิงห์บุรี","แม่น้ำเจ้าพระยา ช่วงสิงห์บุรี","อ่างเก็บน้ำและแม่น้ำ",14.89,100.4,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["สุโขทัย","แม่น้ำยม ช่วงสุโขทัย","อ่างเก็บน้ำและแม่น้ำ",17.01,99.82,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["สุพรรณบุรี","แม่น้ำสุพรรณบุรี (ท่าจีน)","อ่างเก็บน้ำและแม่น้ำ",14.47,100.12,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["สุราษฎร์ธานี","เกาะพะงัน","ทะเล",9.75,100.03,"พื้นที่ชายฝั่งหรือเกาะ ตรวจคลื่นลม กฎพื้นที่คุ้มครองทางทะเลและประกาศกรมประมงก่อนออกเรือ"],["อ่างทอง","แม่น้ำเจ้าพระยา ช่วงอ่างทอง","อ่างเก็บน้ำและแม่น้ำ",14.59,100.45,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["อุทัยธานี","แม่น้ำสะแกกรัง","อ่างเก็บน้ำและแม่น้ำ",15.38,100.02,"แม่น้ำสายหลักของจังหวัด ระดับน้ำและกระแสเปลี่ยนตามฤดู ตรวจกฎท้องถิ่นและกำหนดห้ามจับสัตว์น้ำก่อนไป"],["อุบลราชธานี","เขื่อนสิรินธร","อ่างเก็บน้ำและแม่น้ำ",14.8,105.43,"เขื่อนและอ่างเก็บน้ำของหน่วยงานรัฐ อาจต้องขออนุญาตหรือมีช่วงห้ามจับสัตว์น้ำ สอบถามเจ้าหน้าที่ก่อนตก"]];
+  EXTRA.forEach(function (e) { spots.push({ n: e[1], t: e[2], a: 'จังหวัด' + e[0], f: '', k: e[5], x: 1, p: [e[0]] }); });
+  var sTypes = ['ทั้งหมด', 'บ่อตกปลา', 'อ่างเก็บน้ำและแม่น้ำ', 'ทะเล'], sC = document.getElementById('spotChips'), sG = document.getElementById('spotGrid');
+  /* รูปสถานที่: ใส่ที่อยู่ไฟล์รูปในรายการนี้ ตามลำดับเดียวกับ spots ด้านล่าง (ว่าง = ใช้ภาพวาด) */
+  var SPOT_IMG = [
+    '', '', '', '', '', '', '',
+    '', '', '', '', '', ''
+  ];
+  function drawSpot(i) {
+    var fig = document.getElementById('spotFig' + i); if (!fig) return;
+    fig.textContent = '';
+    if (SPOT_IMG[i]) {
+      var im = document.createElement('img'); im.className = 'photo'; im.alt = 'รูป' + spots[i].n; im.src = SPOT_IMG[i];
+      im.onerror = function () { fig.innerHTML = sceneSVG(spots[i].t, i) + '<figcaption>ภาพประกอบ</figcaption>'; };
+      fig.appendChild(im);
+    } else {
+      fig.innerHTML = sceneSVG(spots[i].t, i) + '<figcaption>ภาพประกอบ</figcaption>';
+    }
+  }
+  var spotEls = [];
+  function gmap(s) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.n + ' ' + s.a); }
+  spots.forEach(function (s, si) {
+    var el = document.createElement('article'); el.className = 'panel'; el.dataset.t = s.t; el.style.display = 'grid'; el.style.gap = '.5rem'; el.style.alignContent = 'start';
+    el.innerHTML = (s.x ? '' : '<figure class="fig" id="spotFig' + si + '"></figure>') + '<span class="tag" style="justify-self:start">' + s.t + '</span><h3>' + s.n + '</h3>' +
+      '<dl class="kv"><dt>พื้นที่</dt><dd>' + s.a + '</dd>' + (s.f ? '<dt>ปลา</dt><dd>' + s.f + '</dd>' : '') + '<dt>ข้อควรรู้</dt><dd>' + s.k + '</dd></dl>' +
+      '<div class="acts"><a class="btn line" target="_blank" rel="noopener" href="' + gmap(s) + '">เปิดใน Google Maps</a><span class="label" id="spotDist' + si + '"></span></div>';
+    el.classList.add('spotcard'); el.id = 'spotCard' + si;
+    sG.appendChild(el); spotEls.push(el);
+    drawSpot(si);
+  });
+  /* interactive map: schematic Thailand, province-level pins (not exact coordinates) */
+  var SPOT_LL = [
+    [[13.69, 101.07]], [[13.60, 101.20]], [[13.53, 99.82]], [[12.80, 99.97]], [[8.09, 98.91]], [[9.51, 100.01]], [[7.84, 98.34]],
+    [[8.97, 98.53]], [[17.24, 98.97], [17.76, 100.55], [16.78, 103.40]], [[17.88, 102.74], [18.20, 97.90]],
+    [[7.60, 98.37]], [[12.92, 100.80]], [[9.40, 100.15]]
+  ];
+  var ORIGINS = [{ n: 'ไม่เลือก (เรียงตามรายการ)', ll: null }].concat(PROV.map(function (p) { return { n: p[0], ll: [p[1], p[2]] }; }));
+  SPOT_LL = SPOT_LL.concat(EXTRA.map(function (e) { return [[e[3], e[4]]]; }));
+  var OUTLINE = [[20.45,99.88],[20.35,100.40],[20.10,100.55],[19.55,101.15],[18.45,101.15],[17.55,101.45],[17.95,102.10],[17.88,102.74],[18.36,103.65],[17.95,104.15],[17.42,104.78],[16.55,104.74],[15.90,105.00],[15.30,105.55],[14.85,105.25],[14.35,105.05],[14.40,104.40],[14.25,103.75],[14.20,103.10],[13.69,102.50],[12.95,102.45],[12.55,102.30],[11.70,102.95],[12.25,102.40],[12.65,101.30],[12.93,100.88],[13.17,100.93],[13.50,100.60],[13.40,100.30],[13.15,100.10],[12.80,99.97],[11.80,99.80],[10.50,99.18],[9.15,99.90],[8.45,100.20],[7.95,100.40],[7.20,100.60],[6.90,101.25],[6.60,101.75],[6.30,102.10],[6.05,101.90],[5.85,101.00],[6.15,100.50],[6.50,100.05],[6.90,99.70],[7.30,99.45],[8.00,98.85],[8.60,98.30],[9.25,98.40],[9.95,98.55],[10.80,98.60],[11.65,99.40],[12.30,99.30],[13.20,99.35],[14.35,99.10],[15.30,98.55],[16.70,98.55],[17.90,97.95],[18.60,97.75],[19.30,97.85],[19.75,98.05],[20.00,98.85],[20.35,99.30]];
+  var svgNS = 'http://www.w3.org/2000/svg', map = document.getElementById('thMap');
+  function px(ll) { return [(ll[1] - 97.3) * 39, (20.7 - ll[0]) * 40]; }
+  function mk(tag, attrs) { var e = document.createElementNS(svgNS, tag); Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); return e; }
+  var land = mk('path', { 'class': 'land', d: OUTLINE.map(function (p, i) { var q = px(p); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' ') + ' Z' });
+  map.appendChild(land);
+  var pinEls = [], used = [];
+  var kind = { 'บ่อตกปลา': 'pond', 'อ่างเก็บน้ำและแม่น้ำ': 'res', 'ทะเล': 'sea' };
+  SPOT_LL.forEach(function (pts, si) {
+    pts.forEach(function (ll) {
+      var q = px(ll), tries = 0;
+      while (used.some(function (u) { return Math.abs(u[0] - q[0]) < 8 && Math.abs(u[1] - q[1]) < 8; }) && tries < 4) { q = [q[0] + 8, q[1] + 3]; tries++; }
+      used.push(q);
+      var c = mk('circle', { cx: q[0].toFixed(1), cy: q[1].toFixed(1), r: spots[si].x ? 4.5 : 6.5, 'class': 'pin ' + kind[spots[si].t], tabindex: 0, role: 'button', 'aria-label': 'หมุด ' + spots[si].n });
+      c.addEventListener('click', function () { pick(si); });
+      c.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(si); } });
+      var t = mk('title', {}); t.textContent = spots[si].n; c.appendChild(t);
+      map.appendChild(c); pinEls.push({ el: c, si: si });
+    });
+  });
+  var meG = mk('g', {}); map.appendChild(meG);
+  var curType = 'ทั้งหมด', origin = null, radius = 0, picked = -1;
+  var oSel = document.getElementById('mapOrigin'), rSel = document.getElementById('mapRadius'), info = document.getElementById('mapInfo'), cnt = document.getElementById('mapCount'), emptyEl = document.getElementById('spotEmpty');
+  ORIGINS.forEach(function (o, i) { oSel.add(new Option(o.n, i)); });
+  function km(a, b) { var R = 6371, d2r = Math.PI / 180, dl = (b[0] - a[0]) * d2r, dn = (b[1] - a[1]) * d2r, x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a[0] * d2r) * Math.cos(b[0] * d2r) * Math.sin(dn / 2) * Math.sin(dn / 2); return 2 * R * Math.asin(Math.sqrt(x)); }
+  function distOf(si) { if (!origin) return null; return Math.min.apply(null, SPOT_LL[si].map(function (p) { return km(origin, p); })); }
+  function pick(si) {
+    picked = si;
+    spotEls.forEach(function (e, i) { e.classList.toggle('sel', i === si); });
+    pinEls.forEach(function (p) { p.el.classList.toggle('on', p.si === si); });
+    var sp = spots[si], d = distOf(si);
+    info.textContent = '';
+    var h = document.createElement('h3'); h.textContent = sp.n; info.appendChild(h);
+    var t = document.createElement('span'); t.className = 'tag'; t.style.justifySelf = 'start'; t.textContent = sp.t; info.appendChild(t);
+    [['พื้นที่', sp.a], ['ปลา', sp.f], ['ข้อควรรู้', sp.k]].filter(function (r) { return r[1]; }).forEach(function (r) { var p = document.createElement('p'); var b = document.createElement('b'); b.style.fontWeight = '500'; b.textContent = r[0] + ' '; p.appendChild(b); p.appendChild(document.createTextNode(r[1])); info.appendChild(p); });
+    if (d !== null) { var dp = document.createElement('p'); dp.textContent = 'ห่างจากจุดที่เลือกประมาณ ' + Math.round(d) + ' กม. (เส้นตรง)'; info.appendChild(dp); }
+    var a = document.createElement('a'); a.className = 'btn solid'; a.style.justifySelf = 'start'; a.target = '_blank'; a.rel = 'noopener'; a.href = gmap(sp); a.textContent = 'เปิดใน Google Maps'; info.appendChild(a);
+    var card = spotEls[si]; if (card && !card.hidden && card.scrollIntoView) card.scrollIntoView({ block: 'nearest' });
+  }
+  var limit = 24, provName = '', scopeAll = false;
+  var pSel = document.getElementById('mapProv'), scSel = document.getElementById('mapScope'), moreBtn = document.getElementById('spotMore');
+  pSel.add(new Option('ทุกจังหวัด', ''));
+  PROV.forEach(function (p) { pSel.add(new Option(p[0], p[0])); });
+  function refresh() {
+    var all = scopeAll || !!provName;
+    var items = spots.map(function (sp, i) { return { i: i, d: distOf(i) }; });
+    if (origin) items.sort(function (a, b) { return a.d - b.d; });
+    var k = 0;
+    items.forEach(function (x) {
+      var sp = spots[x.i];
+      x.ok = (all || !sp.x) && (curType === 'ทั้งหมด' || sp.t === curType) && (!provName || sp.p.indexOf(provName) >= 0) && (!origin || !radius || x.d <= radius);
+      x.vis = x.ok && k < limit; if (x.ok) k++;
+    });
+    items.forEach(function (x) {
+      spotEls[x.i].hidden = !x.vis; sG.appendChild(spotEls[x.i]);
+      var lab = document.getElementById('spotDist' + x.i); if (lab) lab.textContent = origin ? 'ห่างประมาณ ' + Math.round(x.d) + ' กม.' : '';
+      pinEls.forEach(function (p) { if (p.si === x.i) p.el.style.display = x.ok ? '' : 'none'; });
+    });
+    var shownN = items.filter(function (x) { return x.vis; }).length;
+    cnt.textContent = 'พบ ' + k + ' แห่ง' + (k > shownN ? ' แสดง ' + shownN + ' แห่งแรก' : '') + (origin ? ' เรียงจากใกล้ไปไกล' : '');
+    moreBtn.hidden = k <= shownN;
+    emptyEl.hidden = k !== 0;
+    emptyEl.textContent = provName ? 'ยังไม่มีข้อมูลจุดตกปลาของจังหวัดนี้ในหน้านี้ ลองเลือกจังหวัดใกล้เคียง หรือเลือกจุดที่คุณอยู่เพื่อดูแหล่งที่ใกล้ที่สุด' : 'ไม่มีจุดตกปลาตามเงื่อนไขนี้ ลองเลือกประเภทอื่นหรือขยายระยะ';
+    meG.textContent = '';
+    if (origin) {
+      var q = px(origin);
+      meG.appendChild(mk('circle', { cx: q[0].toFixed(1), cy: q[1].toFixed(1), r: 9, 'class': 'me' }));
+      meG.appendChild(mk('circle', { cx: q[0].toFixed(1), cy: q[1].toFixed(1), r: 2.5, fill: 'var(--ink)' }));
+      var tx = mk('text', { x: (q[0] - 22).toFixed(1), y: (q[1] - 12).toFixed(1), 'class': 'melabel' }); tx.textContent = 'คุณ'; meG.appendChild(tx);
+    }
+    if (picked >= 0 && spotEls[picked].hidden) { picked = -1; info.textContent = 'กดหมุดบนแผนที่เพื่อดูรายละเอียดและเปิดใน Google Maps'; spotEls.forEach(function (e) { e.classList.remove('sel'); }); pinEls.forEach(function (p) { p.el.classList.remove('on'); }); }
+    else if (picked >= 0) pick(picked);
+  }
+  function reset() { limit = 24; refresh(); }
+  pSel.addEventListener('change', function () { provName = pSel.value; reset(); });
+  scSel.addEventListener('change', function () { scopeAll = scSel.value === 'all'; reset(); });
+  moreBtn.addEventListener('click', function () { limit += 24; refresh(); });
+  oSel.addEventListener('change', function () { origin = ORIGINS[Number(oSel.value)].ll; rSel.disabled = !origin; if (!origin) { rSel.value = '0'; radius = 0; } reset(); });
+  rSel.addEventListener('change', function () { radius = Number(rSel.value); reset(); });
+  spotEls.forEach(function (e, i) { e.addEventListener('click', function (ev) { if (ev.target.closest('a')) return; pick(i); }); });
+  sTypes.forEach(function (c, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'tab'; b.textContent = c; b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      Array.prototype.forEach.call(sC.children, function (x) { x.setAttribute('aria-selected', x === b); });
+      curType = c; reset();
+    });
+    sC.appendChild(b);
+  });
+  refresh();
+
+  /* scenic illustrations for spot cards */
+  function rnd(seed) { var s = seed * 9301 + 49297; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+  function sceneSVG(type, seed) {
+    var r = rnd(seed + 3), o = '', i, x, y;
+    if (type === 'ทะเล') {
+      var skies = ['#BFE3F0', '#F3D9B8', '#C8DDEE'];
+      o += '<rect width="300" height="130" fill="' + skies[seed % 3] + '"/>';
+      o += '<circle cx="' + (200 + r() * 70).toFixed(0) + '" cy="' + (26 + r() * 12).toFixed(0) + '" r="13" fill="#FFF3C9" opacity=".9"/>';
+      for (i = 0; i < 3; i++) { x = 40 + i * 100 + r() * 30; var w = 44 + r() * 40, hh = 12 + r() * 14; o += '<path d="M' + (x - w / 2).toFixed(0) + ' 80 Q ' + x.toFixed(0) + ' ' + (80 - hh * 2).toFixed(0) + ' ' + (x + w / 2).toFixed(0) + ' 80 Z" fill="#3B6B63"/>'; }
+      o += '<rect y="80" width="300" height="50" fill="#2A82A3"/><rect y="102" width="300" height="28" fill="#1F6A88"/>';
+      for (i = 0; i < 9; i++) { x = r() * 270; y = 86 + r() * 38; o += '<path d="M' + x.toFixed(0) + ' ' + y.toFixed(0) + ' q6 -4 12 0 q6 4 12 0" fill="none" stroke="#CFEAF2" stroke-width="1.4" opacity=".7"/>'; }
+      var bx = 60 + r() * 140;
+      o += '<path d="M' + bx.toFixed(0) + ' 96 L' + (bx + 54).toFixed(0) + ' 96 L' + (bx + 46).toFixed(0) + ' 108 L' + (bx + 8).toFixed(0) + ' 108 Z" fill="#8B3A2B"/><rect x="' + (bx + 14).toFixed(0) + '" y="84" width="20" height="12" fill="#F1E6D2"/>';
+      o += '<path d="M' + (bx + 40).toFixed(0) + ' 96 L' + (bx + 66).toFixed(0) + ' 68" stroke="#2B2B2B" stroke-width="1.6"/><path d="M' + (bx + 66).toFixed(0) + ' 68 L' + (bx + 66).toFixed(0) + ' 108" stroke="#F2F2F2" stroke-width=".8"/>';
+    } else if (type === 'อ่างเก็บน้ำและแม่น้ำ') {
+      o += '<rect width="300" height="130" fill="#CFE3EA"/>';
+      var p = 'M0 78', q = 'M0 78';
+      for (x = 0; x <= 300; x += 30) { p += ' L' + x + ' ' + (36 + r() * 26).toFixed(0); q += ' L' + x + ' ' + (56 + r() * 18).toFixed(0); }
+      o += '<path d="' + p + ' L300 78 Z" fill="#8FB2B8"/><path d="' + q + ' L300 78 Z" fill="#4E7F78"/>';
+      o += '<rect y="78" width="300" height="52" fill="#2F6F78"/><rect y="104" width="300" height="26" fill="#25585F"/>';
+      for (i = 0; i < 7; i++) { x = r() * 260; y = 84 + r() * 40; o += '<rect x="' + x.toFixed(0) + '" y="' + y.toFixed(0) + '" width="' + (20 + r() * 30).toFixed(0) + '" height="1.6" fill="#9FCFCB" opacity=".7"/>'; }
+      for (i = 0; i < 6; i++) { x = 6 + i * 11; o += '<path d="M' + x + ' 78 L' + (x + 5) + ' 62 L' + (x + 10) + ' 78 Z" fill="#285447"/>'; }
+    } else {
+      o += '<rect width="300" height="130" fill="#D6EBEF"/><circle cx="' + (230 + r() * 40).toFixed(0) + '" cy="28" r="12" fill="#FFF3C9"/>';
+      o += '<path d="M0 66 Q 60 ' + (40 + r() * 10).toFixed(0) + ' 130 62 T 300 60 L300 66 Z" fill="#9CC7B0"/>';
+      o += '<rect y="64" width="300" height="66" fill="#4E9A92"/><rect y="98" width="300" height="32" fill="#3B7F79"/>';
+      for (i = 0; i < 9; i++) { x = 200 + i * 10; o += '<path d="M' + x + ' 130 L' + (x + 2) + ' ' + (92 - r() * 18).toFixed(0) + '" stroke="#2F5E3F" stroke-width="2"/>'; }
+      o += '<rect x="30" y="80" width="100" height="5" fill="#8A6A44"/><rect x="38" y="85" width="4" height="26" fill="#6F5436"/><rect x="118" y="85" width="4" height="26" fill="#6F5436"/>';
+      o += '<path d="M64 80 L28 40" stroke="#2B2B2B" stroke-width="1.8"/><path d="M28 40 L28 100" stroke="#F2F2F2" stroke-width=".8"/><circle cx="28" cy="100" r="3" fill="#D9481F"/>';
+      o += '<ellipse cx="28" cy="104" rx="10" ry="2.5" fill="none" stroke="#CFEAF2" opacity=".8"/>';
+    }
+    return '<svg viewBox="0 0 300 130" role="img" aria-label="ภาพประกอบบรรยากาศแหล่งตกปลา" xmlns="http://www.w3.org/2000/svg">' + o + '</svg>';
+  }
+
+  /* rigging & tackle selector */
+  (function () {
+    var waters = [
+      { k: 'pond', n: 'บ่อตกปลาเชิงพาณิชย์', t: 'ถามกติกาของบ่อก่อน หลายบ่อบังคับตะขอไม่มีเงี่ยงและปล่อยปลาคืน บางบ่อห้ามเหยื่อบางชนิด' },
+      { k: 'reservoir', n: 'อ่างเก็บน้ำ / เขื่อน', t: 'มีไม้จมและตอไม้ ใช้สายช่วงบนของช่วงที่แนะนำ ตะขอซ่อนเงี่ยงช่วยลดการติด และตรวจเรื่องใบอนุญาตของพื้นที่' },
+      { k: 'river', n: 'แม่น้ำ / คลอง', t: 'มีกระแสน้ำ ต้องใช้ตะกั่วหนักขึ้นเพื่อให้เหยื่อนิ่ง และเลือกสายที่ทนการเสียดสี ตรวจระดับน้ำก่อนไป' },
+      { k: 'estuary', n: 'ปากแม่น้ำ / ป่าชายเลน', t: 'น้ำขึ้นน้ำลงเปลี่ยนจุดที่ปลาอยู่ ดูตารางน้ำก่อนไป ระวังหอยนางรมและรากไม้ที่บาดสาย ใช้ช็อคลีดเดอร์หนาขึ้น' },
+      { k: 'coast', n: 'ชายฝั่ง / โขดหิน', t: 'ใช้ช็อคลีดเดอร์หนาเพราะโขดหินเสียดสี ล้างคัน รอก และสายด้วยน้ำจืดหลังใช้ และใส่รองเท้ากันลื่น' },
+      { k: 'offshore', n: 'ทะเลลึก / ออกเรือ', t: 'ปรึกษากัปตันเรือเรื่องอุปกรณ์ที่เหมาะ ใส่เสื้อชูชีพ และเช็กพยากรณ์คลื่นลมก่อนออกเรือ' }
+    ];
+    var rig = [
+      { w: ['pond', 'reservoir', 'river'], pe: 'เบอร์ 1.0 ถึง 2.0 (ราว 14 ถึง 30 ปอนด์)', mono: 'เอ็น 12 ถึง 20 ปอนด์', ld: 'ฟลูออโรคาร์บอน 15 ถึง 25 ปอนด์ ยาวราวช่วงแขน', hook: 'ตะขอเดี่ยวซ่อนเงี่ยงสำหรับกบยาง เบอร์ 2/0 ถึง 4/0 หรือตะขอเหยื่อสด เบอร์ 2 ถึง 6', bait: 'กบ เขียด ปลาเล็กเป็น ไส้เดือน', lure: 'กบยาง ปลั๊กผิวน้ำ สปินเนอร์', rod: 'คัน 6.5 ถึง 7 ฟุต ความแข็งกลาง', note: 'ซุ่มตามหญ้ารก ถ้าจะตีเหยื่อเข้าที่รก ให้ใช้สายช่วงบนของช่วง' },
+      { w: ['pond', 'reservoir', 'river'], pe: 'เบอร์ 2.0 ถึง 4.0 (ราว 30 ถึง 50 ปอนด์)', mono: 'เอ็น 20 ถึง 30 ปอนด์', ld: 'ฟลูออโรคาร์บอน 25 ถึง 40 ปอนด์', hook: 'ตะขอเดี่ยว เบอร์ 3/0 ถึง 5/0 หรือตะขอสามทางเบอร์ 2 ถึง 1/0', bait: 'ปลาเป็นขนาดกลาง กบ', lure: 'ปลั๊กขนาดใหญ่ กบยางใหญ่ สปูนขนาดใหญ่', rod: 'คัน 7 ฟุต ความแข็งกลางถึงแข็ง', note: 'ปลาแรงและฟันแหลม ต้องมีช็อคลีดเดอร์เสมอ' },
+      { w: ['pond', 'estuary', 'coast'], pe: 'เบอร์ 1.0 ถึง 2.5 (ราว 14 ถึง 35 ปอนด์)', mono: 'เอ็น 15 ถึง 25 ปอนด์', ld: 'ฟลูออโรคาร์บอน 20 ถึง 30 ปอนด์', hook: 'ตะขอเดี่ยว เบอร์ 1/0 ถึง 3/0 หรือหัวจิ๊กซอฟต์เบท 1/0 ถึง 3/0', bait: 'ปลาเป็นขนาดเล็ก กุ้งเป็น', lure: 'ปลั๊ก ซอฟต์เบทรูปปลา เหยื่อยางหางพาย', rod: 'คัน 7 ฟุต ความแข็งกลาง', note: 'ช่วงน้ำขึ้นน้ำลงในปากแม่น้ำปลามักกินดี ดูตารางน้ำก่อนไป' },
+      { w: ['pond', 'river', 'reservoir'], pe: 'เบอร์ 2.0 ถึง 4.0 หรือเอ็น 20 ถึง 40 ปอนด์', mono: 'เอ็น 20 ถึง 40 ปอนด์', ld: 'ต่อสายหน้า 30 ถึง 50 ปอนด์ ถ้าใช้ตะกั่วถ่วงหน้าดิน', hook: 'ตะขอเดี่ยว เบอร์ 2/0 ถึง 6/0 แบบตะขอเหยื่อสด', bait: 'ปลาสด เนื้อปลา เหยื่อปั้นกลิ่นแรง', lure: 'ไม่ค่อยใช้เหยื่อปลอม', rod: 'คัน 7 ถึง 9 ฟุต ความแข็งกลางถึงแข็ง', note: 'ตกหน้าดินด้วยตะกั่วถ่วง สัมผัสการกินจะชัดตอนสายตึง' },
+      { w: ['pond', 'reservoir', 'river'], pe: 'ไม่จำเป็น', mono: 'เอ็น 6 ถึง 12 ปอนด์', ld: 'ไม่ต้องใช้', hook: 'ตะขอเล็ก เบอร์ 8 ถึง 12 ใช้ทุ่นช่วยดูการกิน', bait: 'ไส้เดือน เหยื่อปั้น ข้าวโพด', lure: 'ไม่ค่อยใช้เหยื่อปลอม', rod: 'คัน 5 ถึง 7 ฟุต เบา', note: 'ปากเล็ก ตะขอใหญ่เกินไปทำให้ไม่ติด ทุ่นขนาดเล็กไวต่อการกิน' },
+      { w: ['coast', 'offshore'], pe: 'เบอร์ 1.5 ถึง 3.0 (ราว 20 ถึง 40 ปอนด์)', mono: 'เอ็น 20 ถึง 30 ปอนด์', ld: 'ฟลูออโรคาร์บอน 25 ถึง 40 ปอนด์', hook: 'ตะขอเดี่ยว เบอร์ 2/0 ถึง 4/0 หรือหัวจิ๊ก', bait: 'ปลาสด กุ้ง', lure: 'จิ๊ก ซอฟต์เบท ปลั๊กจม', rod: 'คัน 7 ฟุต ความแข็งกลางถึงแข็ง', note: 'อยู่ตามแนวหินและซากเรือ สายเสียดสีง่าย ใช้ช็อคลีดเดอร์หนา' },
+      { w: ['coast', 'offshore'], pe: 'เบอร์ 1.5 ถึง 3.0 (ราว 20 ถึง 40 ปอนด์)', mono: 'ไม่แนะนำ', ld: 'ฟลูออโรคาร์บอนหนา 30 ถึง 50 ปอนด์ หรือลวดเหล็กอ่อน เพราะฟันคม', hook: 'ตะขอสามทาง เบอร์ 2 ถึง 2/0 หรือตะขอเดี่ยวคมแข็งแรง', bait: 'ปลาเป็นลากเรือ', lure: 'สปูน จิ๊กเร็ว ปลั๊กจม', rod: 'คัน 7 ถึง 8 ฟุต ความแข็งกลางถึงแข็ง', note: 'ว่ายเร็วและเป็นฝูง ต้องใช้รอกรอบสูงและสายที่ทนฟัน' },
+      { w: ['estuary', 'coast', 'river'], pe: 'ไม่จำเป็น', mono: 'เอ็น 4 ถึง 8 ปอนด์', ld: 'ไม่ต้องใช้', hook: 'ตะขอเล็ก เบอร์ 10 ถึง 6', bait: 'เหยื่อปั้น แป้ง ขนมปัง', lure: 'ไม่ค่อยใช้เหยื่อปลอม', rod: 'คัน 5 ถึง 7 ฟุต เบา', note: 'ปากเล็กและระวัง ใช้ทุ่นขนาดเล็กและสายเส้นเล็ก' },
+      { w: ['pond'], pe: 'เบอร์ 4 ถึง 6 หรือเอ็น 30 ถึง 60 ปอนด์', mono: 'เอ็น 30 ถึง 60 ปอนด์', ld: 'ต่อสายหน้า 40 ถึง 80 ปอนด์', hook: 'ตะขอเดี่ยวไม่มีเงี่ยง ขนาดใหญ่ เบอร์ 5/0 ถึง 8/0', bait: 'ตามกติกาของบ่อ', lure: 'ตามกติกาของบ่อ', rod: 'คัน 8 ถึง 10 ฟุต ความแข็งสูง', note: 'ปลาหายากและใกล้สูญพันธุ์ ปล่อยคืนทันที ให้ปลาอยู่ในน้ำให้มากที่สุดและถ่ายรูปเร็วๆ' },
+      { w: ['pond', 'river'], pe: 'เบอร์ 3 ถึง 5', mono: 'เอ็น 25 ถึง 40 ปอนด์', ld: 'ต่อสายหน้า 30 ถึง 50 ปอนด์', hook: 'ตะขอเดี่ยวไม่มีเงี่ยง เบอร์ 1/0 ถึง 4/0', bait: 'เหยื่อปั้น ผลไม้ ตามกติกาของบ่อ', lure: 'ไม่ค่อยใช้เหยื่อปลอม', rod: 'คัน 8 ถึง 10 ฟุต ความแข็งกลางถึงแข็ง', note: 'ปลาตัวใหญ่ที่เลี้ยงไว้ ควรปล่อยคืนเสมอ' },
+      { w: ['pond', 'river'], pe: 'เบอร์ 5 ถึง 8 หรือเอ็น 40 ถึง 80 ปอนด์', mono: 'เอ็น 40 ถึง 80 ปอนด์', ld: 'ต่อสายหน้า 60 ถึง 100 ปอนด์', hook: 'ตะขอเดี่ยวไม่มีเงี่ยง ขนาดใหญ่ เบอร์ 5/0 ถึง 8/0', bait: 'ปลาสด', lure: 'ไม่ค่อยใช้เหยื่อปลอม', rod: 'คัน 8 ถึง 10 ฟุต ความแข็งสูง', note: 'ปลาหนังขนาดใหญ่ ใช้สวิงช้อนขนาดใหญ่และจับให้ถูกวิธี ปล่อยคืนทุกตัวถ้ากติกาของบ่อให้ปล่อย' },
+      { w: ['pond', 'reservoir', 'river'], pe: 'เบอร์ 1.5 ถึง 3.0 (ราว 20 ถึง 40 ปอนด์)', mono: 'เอ็น 15 ถึง 25 ปอนด์', ld: 'ฟลูออโรคาร์บอน 20 ถึง 30 ปอนด์', hook: 'ตะขอเดี่ยว เบอร์ 1/0 ถึง 3/0', bait: 'ปลาเป็นขนาดเล็ก', lure: 'ปลั๊กขนาดเล็ก สปินเนอร์', rod: 'คัน 6.5 ถึง 7 ฟุต ความแข็งกลาง', note: 'ซุ่มตามกอไม้ใต้น้ำและร่มเงา' },
+      { w: ['reservoir', 'river'], pe: 'เบอร์ 0.8 ถึง 1.5 (ราว 12 ถึง 20 ปอนด์)', mono: 'เอ็น 8 ถึง 15 ปอนด์', ld: 'ฟลูออโรคาร์บอน 10 ถึง 20 ปอนด์', hook: 'ตะขอเดี่ยวเบอร์ 2 ถึง 1/0 หรือตะขอสามทางเล็ก เบอร์ 6 ถึง 4', bait: 'ผลไม้ป่า ปลาเล็ก', lure: 'สปูนเล็ก ปลั๊กเล็ก', rod: 'คัน 6 ถึง 7 ฟุต เบาถึงกลาง', note: 'ปลาน้ำใสในแหล่งอุทยานมักมีข้อกำหนดเฉพาะ ตรวจกับเจ้าหน้าที่ก่อนตก' },
+      { w: ['pond'], pe: 'เบอร์ 6 ถึง 10', mono: 'เอ็น 60 ถึง 100 ปอนด์', ld: 'ต่อสายหน้า 80 ถึง 130 ปอนด์', hook: 'ตะขอเดี่ยวไม่มีเงี่ยง เบอร์ 6/0 ถึง 10/0', bait: 'ปลาสด', lure: 'ไม่ค่อยใช้เหยื่อปลอม', rod: 'คัน 8 ถึง 10 ฟุต ความแข็งสูงมาก', note: 'ปลาต่างถิ่นในบ่อ ใช้ตามกติกาของบ่อ และปล่อยคืนทุกตัว' },
+      { w: ['pond'], pe: 'เบอร์ 4 ถึง 6', mono: 'ไม่แนะนำ', ld: 'ลวดเหล็กหรือฟลูออโรคาร์บอนหนา 50 ถึง 80 ปอนด์ เพราะฟันคม', hook: 'ตะขอเดี่ยวไม่มีเงี่ยง เบอร์ 5/0 ถึง 8/0', bait: 'ปลาสด', lure: 'ไม่ค่อยใช้เหยื่อปลอม', rod: 'คัน 8 ถึง 10 ฟุต ความแข็งสูง', note: 'ฟันคมมาก ใช้คีมยาวและอย่าเอามือเข้าปากปลา' },
+      { w: ['coast', 'offshore'], pe: 'เบอร์ 2.0 ถึง 5.0 (ราว 30 ถึง 60 ปอนด์)', mono: 'เอ็น 30 ถึง 50 ปอนด์', ld: 'ฟลูออโรคาร์บอน 40 ถึง 80 ปอนด์', hook: 'ตะขอเดี่ยว เบอร์ 4/0 ถึง 8/0 แบบตะขอเหยื่อสด', bait: 'ปลาสด หมึก', lure: 'จิ๊ก ซอฟต์เบทหนัก', rod: 'คัน 6.5 ถึง 7 ฟุต ความแข็งสูง', note: 'หลบเข้าโพรงหินทันทีที่กิน ต้องยกคันและกรอสายเร็วทันที' },
+      { w: ['coast', 'offshore'], pe: 'เบอร์ 1.5 ถึง 3.0 (ราว 20 ถึง 40 ปอนด์)', mono: 'เอ็น 20 ถึง 40 ปอนด์', ld: 'ฟลูออโรคาร์บอน 20 ถึง 40 ปอนด์', hook: 'ตะขอสามทาง เบอร์ 1 ถึง 2/0 หรือตะขอเดี่ยว เบอร์ 1/0 ถึง 2/0', bait: 'ปลาเล็กเป็น', lure: 'สปูน จิ๊กขนาดเล็ก', rod: 'คัน 7 ฟุต ความแข็งกลางถึงแข็ง', note: 'ว่ายเร็ว ต้องใช้รอกรอบสูง ปลาวิ่งแรงในช่วงแรก' },
+      { w: ['coast', 'offshore'], pe: 'เบอร์ 2.0 ถึง 5.0 (ราว 30 ถึง 60 ปอนด์)', mono: 'เอ็น 30 ถึง 50 ปอนด์', ld: 'ฟลูออโรคาร์บอน 30 ถึง 60 ปอนด์', hook: 'ตะขอสามทางแข็งแรง เบอร์ 1/0 ถึง 3/0 สำหรับป็อปเปอร์และจิ๊ก', bait: 'ปลาเป็น', lure: 'ป็อปเปอร์ จิ๊ก สปูน', rod: 'คัน 7 ถึง 8 ฟุต ความแข็งสูง', note: 'ปลาแรงมาก ใช้รอกและสายระดับใหญ่กว่าที่คาดคิด' },
+      { w: ['coast', 'offshore'], pe: 'เบอร์ 1.5 ถึง 3.0 (ราว 20 ถึง 40 ปอนด์)', mono: 'ไม่แนะนำ', ld: 'ฟลูออโรคาร์บอนหนา 30 ถึง 50 ปอนด์ หรือลวดเหล็กอ่อน เพราะฟันคม', hook: 'ตะขอสามทาง เบอร์ 2 ถึง 1/0', bait: 'ปลาเล็กเป็น', lure: 'เหยื่อรูปปลาเงา สปูนยาว ปลั๊กจม', rod: 'คัน 7 ถึง 8 ฟุต ความแข็งกลางถึงแข็ง', note: 'ฟันคมมาก ใช้คีมยาวปลดตะขอ' },
+      { w: ['offshore'], pe: 'เบอร์ 6 ถึง 10 หรือเอ็น 30 ถึง 50 ปอนด์', mono: 'เอ็น 30 ถึง 50 ปอนด์', ld: 'ฟลูออโรคาร์บอน 80 ถึง 130 ปอนด์', hook: 'ตะขอแบบวงกลม (Circle) เบอร์ 6/0 ถึง 9/0', bait: 'ปลาเป็นหรือปลาสดลากผิวน้ำ', lure: 'ตามคำแนะนำของเรือ', rod: 'คันสำหรับลากเรือ ความแข็งสูง', note: 'ต้องออกเรือ ใช้ชุดตกปลาและเรือที่ได้รับคำแนะนำจากกัปตัน' }
+    ];
+    var sf = document.getElementById('selFish'), sw = document.getElementById('selWater'), out = document.getElementById('selOut');
+    fish.forEach(function (f, i) { sf.add(new Option(f.n + ' (' + f.w + ')', i)); });
+    waters.forEach(function (w, i) { sw.add(new Option(w.n, i)); });
+    function kvRow(dt, dd) { var a = document.createElement('dt'); a.textContent = dt; var b = document.createElement('dd'); b.textContent = dd; return [a, b]; }
+    function show() {
+      var fi = Number(sf.value), wi = Number(sw.value), r = rig[fi], f = fish[fi], w = waters[wi];
+      out.textContent = '';
+      var h = document.createElement('h3'); h.textContent = f.n + ' ที่' + w.n; out.appendChild(h);
+      if (r.w.indexOf(w.k) < 0) { var m = document.createElement('p'); m.className = 'warnline'; m.textContent = 'ปลาชนิดนี้ไม่ค่อยพบในแหล่งน้ำแบบนี้ ข้อมูลด้านล่างเป็นแนวทางทั่วไปสำหรับปลาชนิดนี้'; out.appendChild(m); }
+      var dl = document.createElement('dl'); dl.className = 'kv';
+      [['สายหลัก PE', r.pe], ['สายหลักเอ็น', r.mono], ['ช็อคลีดเดอร์', r.ld], ['ตะขอ', r.hook], ['เหยื่อสด', r.bait], ['เหยื่อปลอม', r.lure], ['คันและรอก', r.rod]].forEach(function (p) {
+        kvRow(p[0], p[1]).forEach(function (n) { dl.appendChild(n); });
+      });
+      out.appendChild(dl);
+      var n1 = document.createElement('p'); n1.className = 'note'; n1.textContent = 'ข้อควรรู้เรื่องปลา: ' + r.note; out.appendChild(n1);
+      var n2 = document.createElement('p'); n2.className = 'note'; n2.textContent = 'ข้อควรรู้เรื่องแหล่งน้ำ: ' + w.t; out.appendChild(n2);
+    }
+    sf.addEventListener('change', show); sw.addEventListener('change', show); show();
+  })();
+
+  /* community: shared posts and replies. One db doc per author (posts/<uid>, replies/<uid>) so people only ever write their own */
+  (function () {
+    var CATS = ['ถาม-ตอบ', 'อวดผลงาน (Catch & Release)', 'แชร์จุดตกปลา', 'พูดคุยทั่วไป'];
+    var tw = document.getElementById('threads'), note = document.getElementById('cNote'), fil = document.getElementById('cFilter');
+    var pType = document.getElementById('pType'), pSubmit = document.getElementById('pSubmit');
+    var st = { db: null, user: null, me: null, owner: false, canWrite: false, posts: [], replies: [], pd: {}, rd: {}, loaded: 0, cat: 'ทั้งหมด', names: {}, avs: {}, open: {} };
+    CATS.forEach(function (c) { pType.add(new Option(c, c)); });
+    ['ทั้งหมด'].concat(CATS).forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.setAttribute('aria-pressed', c === 'ทั้งหมด' ? 'true' : 'false');
+      b.addEventListener('click', function () { st.cat = c; Array.prototype.forEach.call(fil.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); render(); });
+      fil.appendChild(b);
+    });
+    function when(t) { try { return new Date(t).toLocaleString('th-TH', { timeZone: 'Asia/Bangkok', dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return ''; } }
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+    function setNote(t) { note.textContent = t; note.hidden = !t; }
+    function err(e) { setNote(e && e.code === 'invalid_argument' ? 'บัญชีนี้ยังไม่มีสิทธิ์โพสต์ ขอสิทธิ์ผู้ร่วมใช้จากเจ้าของหน้า' : 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'); }
+    function flatten(docs, key) {
+      var out = [];
+      docs.forEach(function (d) { if (!d.exists) return; var m = d.data() || {}; Object.keys(m).forEach(function (k) { var v = m[k]; if (v && typeof v === 'object') out.push(Object.assign({ id: k, uid: d.id, key: key }, v)); }); });
+      return out;
+    }
+    function writeDoc(coll, owner, map) { return st.db.doc(coll + '/' + owner).set(map); }
+    function removeFrom(coll, owner, id) {
+      var cur = Object.assign({}, coll === 'posts' ? st.pd[owner] : st.rd[owner]); delete cur[id];
+      return writeDoc(coll, owner, cur);
+    }
+    function nameOf(u) { return st.names[u] || 'สมาชิก'; }
+    function who(u) {
+      var w = document.createElement('span'); w.className = 'who';
+      if (st.avs[u]) { var i = document.createElement('img'); i.src = st.avs[u]; i.alt = ''; w.appendChild(i); }
+      var n = document.createElement('span'); n.textContent = nameOf(u) + (u === st.me ? ' (คุณ)' : ''); w.appendChild(n); return w;
+    }
+    function resolveNames(then) {
+      if (!st.user || !st.user.profiles) { then(); return; }
+      var ids = {}; st.posts.concat(st.replies).forEach(function (x) { ids[x.uid] = 1; });
+      var list = Object.keys(ids); if (!list.length) { then(); return; }
+      st.user.profiles(list).then(function (ps) { list.forEach(function (i) { if (ps && ps[i]) { st.names[i] = ps[i].name || ''; st.avs[i] = ps[i].avatarUrl || ''; } }); then(); }, then);
+    }
+    function render() {
+      tw.textContent = '';
+      if (!st.db) { setNote('อ่านและโพสต์ในชุมชนได้เมื่อเปิดหน้านี้ด้วยบัญชีที่ล็อกอิน ตอนนี้ยังเชื่อมต่อไม่ได้'); return; }
+      if (st.loaded < 2) return;
+      var shown = st.posts.filter(function (p) { return st.cat === 'ทั้งหมด' || p.k === st.cat; }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+      if (!st.me) setNote('ต้องเข้าสู่ระบบจึงจะโพสต์และตอบได้');
+      else if (!st.canWrite) setNote('บัญชีนี้อ่านได้อย่างเดียว ขอสิทธิ์ผู้ร่วมใช้จากเจ้าของหน้าเพื่อโพสต์และตอบ');
+      else setNote(shown.length ? '' : 'ยังไม่มีกระทู้ในหมวดนี้ เป็นคนเริ่มคุยคนแรกได้เลย');
+      shown.forEach(function (p) {
+        var el = document.createElement('article'); el.className = 'thread';
+        var h = document.createElement('h3'); h.textContent = p.t; el.appendChild(h);
+        var m = document.createElement('div'); m.className = 'meta';
+        var tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = p.k; m.appendChild(tg);
+        m.appendChild(who(p.uid)); var tm = document.createElement('span'); tm.textContent = when(p.at); m.appendChild(tm); el.appendChild(m);
+        var b = document.createElement('div'); b.className = 'body'; b.textContent = p.b; el.appendChild(b);
+        var rs = st.replies.filter(function (r) { return r.p === p.id; }).sort(function (a, c) { return (a.at || 0) - (c.at || 0); });
+        var bar = document.createElement('div'); bar.className = 'meta';
+        var tgl = document.createElement('button'); tgl.type = 'button'; tgl.className = 'linkbtn'; tgl.textContent = (st.open[p.id] ? 'ซ่อนคำตอบ' : 'ดูและตอบ') + ' (' + rs.length + ')';
+        tgl.addEventListener('click', function () { st.open[p.id] = !st.open[p.id]; render(); }); bar.appendChild(tgl);
+        if (st.me && (p.uid === st.me || st.owner)) { var d = document.createElement('button'); d.type = 'button'; d.className = 'linkbtn'; d.textContent = 'ลบกระทู้'; d.addEventListener('click', function () { if (!confirm('ลบกระทู้นี้ใช่ไหม')) return; d.disabled = true; removeFrom('posts', p.uid, p.id).catch(function (e) { d.disabled = false; err(e); }); }); bar.appendChild(d); }
+        el.appendChild(bar);
+        if (st.open[p.id]) {
+          var box = document.createElement('div'); box.className = 'replies';
+          rs.forEach(function (r) {
+            var rr = document.createElement('div'); rr.className = 'reply';
+            var mm = document.createElement('div'); mm.className = 'meta'; mm.appendChild(who(r.uid)); var t2 = document.createElement('span'); t2.textContent = when(r.at); mm.appendChild(t2);
+            if (st.me && (r.uid === st.me || st.owner)) { var x = document.createElement('button'); x.type = 'button'; x.className = 'linkbtn'; x.textContent = 'ลบ'; x.addEventListener('click', function () { x.disabled = true; removeFrom('replies', r.uid, r.id).catch(function (e) { x.disabled = false; err(e); }); }); mm.appendChild(x); }
+            var bb = document.createElement('div'); bb.className = 'body'; bb.textContent = r.b; rr.appendChild(mm); rr.appendChild(bb); box.appendChild(rr);
+          });
+          if (st.me && st.canWrite) {
+            var f = document.createElement('form'); f.className = 'rform';
+            var inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 600; inp.required = true; inp.placeholder = 'เขียนคำตอบ'; inp.setAttribute('aria-label', 'เขียนคำตอบ');
+            var sb = document.createElement('button'); sb.type = 'submit'; sb.className = 'btn solid'; sb.style.padding = '.5rem .9rem'; sb.textContent = 'ตอบ';
+            f.appendChild(inp); f.appendChild(sb);
+            f.addEventListener('submit', function (e) {
+              e.preventDefault(); var txt = inp.value.trim(); if (!txt) return; sb.disabled = true;
+              var cur = Object.assign({}, st.rd[st.me]); cur[uid()] = { p: p.id, b: txt, at: Date.now() };
+              writeDoc('replies', st.me, cur).then(function () { sb.disabled = false; }, function (er) { sb.disabled = false; err(er); });
+            });
+            box.appendChild(f);
+          }
+          el.appendChild(box);
+        }
+        tw.appendChild(el);
+      });
+    }
+    var busy = false;
+    document.getElementById('postForm').addEventListener('submit', function (e) {
+      e.preventDefault(); if (busy || !st.db || !st.me) return;
+      var t = document.getElementById('pTitle'), b = document.getElementById('pBody');
+      busy = true; pSubmit.disabled = true;
+      var cur = Object.assign({}, st.pd[st.me]); cur[uid()] = { t: t.value.trim(), b: b.value.trim(), k: pType.value, at: Date.now() };
+      writeDoc('posts', st.me, cur).then(function () { t.value = ''; b.value = ''; setNote('โพสต์แล้ว'); }, err).then(function () { busy = false; pSubmit.disabled = !st.canWrite; });
+    });
+    setNote('');
+    if (!window.claude || !window.claude.use) { setNote('อ่านและโพสต์ในชุมชนได้เมื่อเปิดหน้านี้ด้วยบัญชีที่ล็อกอิน ตอนนี้ยังเชื่อมต่อไม่ได้'); return; }
+    setNote('กำลังโหลดกระทู้');
+    Promise.all([window.claude.use('db'), window.claude.use('user')]).then(function (r) {
+      var db = r[0], user = r[1]; st.db = db; st.user = user;
+      if (!db) { render(); return; }
+      var tm = setTimeout(function () { if (st.loaded < 2) setNote('เชื่อมต่อชุมชนช้าผิดปกติ อาจแสดงข้อมูลไม่ล่าสุด'); }, 10000);
+      function sub(coll, key) {
+        db.collection(coll).onSnapshot(function (snap) {
+          var m = {}; snap.docs.forEach(function (d) { if (d.exists) m[d.id] = d.data() || {}; });
+          if (key === 'p') { st.pd = m; st.posts = flatten(snap.docs, 'p'); } else { st.rd = m; st.replies = flatten(snap.docs, 'r'); }
+          st['got' + key] = true; st.loaded = (st.gotp ? 1 : 0) + (st.gotr ? 1 : 0); clearTimeout(tm);
+          resolveNames(render);
+        }, function () { clearTimeout(tm); setNote('โหลดกระทู้ไม่สำเร็จ'); });
+      }
+      sub('posts', 'p'); sub('replies', 'r');
+      if (user) Promise.all([user.id(), user.isOwner(), user.can('data.write')]).then(function (v) {
+        st.me = v[0]; st.owner = v[1]; st.canWrite = !!st.me && v[2] !== false; pSubmit.disabled = !st.canWrite; render();
+      });
+    });
+  })();
+
+  /* page routing: each menu opens its own page */
+  var pages = ['beginner', 'technique', 'fish', 'selector', 'community'];
+  var views = document.querySelectorAll('.view'), links = document.querySelectorAll('.nav a');
+  function route() {
+    var id = (location.hash || '#home').slice(1), home = pages.indexOf(id) < 0;
+    Array.prototype.forEach.call(views, function (v) { v.hidden = home ? !(v.id === 'home' || v.id === 'home-menu' || v.id === 'safety') : v.id !== id; });
+    Array.prototype.forEach.call(links, function (a) { if (!home && a.getAttribute('href') === '#' + id && id !== 'safety') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    var target = id === 'safety' ? document.getElementById('safety') : null;
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+
+</body></html>
